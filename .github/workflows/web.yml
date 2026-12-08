@@ -36,6 +36,15 @@ jobs:
           open(os.environ["GITHUB_ENV"], "a").write(f"SITE=https://{name}.{sub}.workers.dev\n")
           print("Found the existing site")
           PY
+      - name: Include the current satellite list
+        run: |
+          mkdir -p web/data
+          good() { python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert len(d) >= 100 and 'MEAN_MOTION' in d[0]; print(len(d), 'satellites')" "$1" 2>/dev/null; }
+          code=$(curl -sS -m 60 -A 'DishSkyFinder/1.0' -o "$RUNNER_TEMP/new.json" -w '%{http_code}' 'https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=json' || true)
+          echo "CelesTrak answered $code"
+          if good "$RUNNER_TEMP/new.json"; then cp "$RUNNER_TEMP/new.json" web/data/geo.json
+          elif curl -sS -m 60 -o "$RUNNER_TEMP/old.json" "$SITE/data/geo.json" && good "$RUNNER_TEMP/old.json"; then cp "$RUNNER_TEMP/old.json" web/data/geo.json; echo "Kept the copy already on the site"
+          else echo "::warning::No satellite list to include this time"; fi
       - name: Publish
         run: npx --yes wrangler@4.172.0 deploy
       - name: Check the live site
@@ -43,5 +52,6 @@ jobs:
           for i in $(seq 1 18); do curl -sS "$SITE/sw.js?$i" | cmp -s - web/sw.js && ok=1 && break; sleep 5; done
           [ -n "$ok" ] || { echo "::error::The new version isn't live yet"; exit 1; }
           echo "New version is live"
+          echo "Published list: $(curl -sS -m 40 -o "$RUNNER_TEMP/pub" -w '%{http_code} %{size_download} bytes' "$SITE/data/geo.json")"
           echo "Helper, one satellite: $(curl -sS -m 40 -o /dev/null -w '%{http_code}' "$SITE/ct/sat/25544")"
           echo "Helper, full list: $(curl -sS -m 40 -o "$RUNNER_TEMP/geo" -w '%{http_code}' "$SITE/ct/geo") $(head -c 60 "$RUNNER_TEMP/geo" | tr -d '\n')"
