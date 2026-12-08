@@ -4,7 +4,7 @@ import SwiftUI
 import UIKit
 
 final class CameraService: ObservableObject {
-    enum State: Equatable { case idle, running, failed(String) }
+    enum State: Equatable { case idle, running, denied, failed(String) }
     @Published private(set) var state = State.idle
     /// Field of view along the picture's long side in degrees, and the picture's long and short sides in pixels.
     @Published private(set) var lens = (fov: 65.0, long: 1920.0, short: 1080.0)
@@ -18,7 +18,7 @@ final class CameraService: ObservableObject {
         AVCaptureDevice.requestAccess(for: .video) { ok in
             DispatchQueue.main.async {
                 guard self.wanted else { return }
-                if ok { self.run() } else { self.state = .failed("Camera access is off. Allow it in Settings to see satellites over the live picture.") }
+                if ok { self.run() } else { self.state = .denied }
             }
         }
     }

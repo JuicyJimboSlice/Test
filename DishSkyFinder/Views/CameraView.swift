@@ -12,11 +12,11 @@ struct CameraView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Color.black
-            if case .failed(let why) = camera.state {
+            Color.black.ignoresSafeArea()
+            if let why = problem {
                 VStack(spacing: 14) {
                     Text(why).multilineTextAlignment(.center)
-                    Button("Open Settings") { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }.buttonStyle(.borderedProminent)
+                    if camera.state == .denied { Button("Open Settings") { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }.buttonStyle(.borderedProminent) }
                 }
                 .foregroundStyle(.white).padding(32).frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -25,10 +25,10 @@ struct CameraView: View {
                     CameraPreview(session: camera.session)
                     Canvas { ctx, size in overlay(ctx, size) }
                 }
+                .ignoresSafeArea()
                 panel
             }
         }
-        .ignoresSafeArea(edges: .top)
         .onAppear { camera.start(); feedback.prepare(); Diagnostics.note("shown camera") }
         .onChange(of: camera.state) { _, s in Diagnostics.note("camera \(s)") }
         .onDisappear { camera.stop() }
@@ -40,6 +40,14 @@ struct CameraView: View {
             guard model.tab == .camera, model.saved.feedback, let q = motion.pose(declination: model.declination)?.camera else { return }
             let t = model.selected.look(from: model.observer, Date())
             if t.el > 0 { feedback.tick(Geo.separation(q, t)) }
+        }
+    }
+
+    private var problem: String? {
+        switch camera.state {
+        case .denied: return "Camera access is off. Allow it in Settings to see satellites over the live picture."
+        case .failed(let why): return why
+        case .idle, .running: return nil
         }
     }
 

@@ -28,7 +28,7 @@ struct LabelPlacer {
         let text = ctx.resolve(Text(name).font(.system(size: 14, weight: .semibold)).foregroundColor(.white))
         let m = text.measure(in: size), w = m.width, h = m.height
         let spots = [CGPoint(x: p.x - w / 2, y: p.y - gap - h), CGPoint(x: p.x - w / 2, y: p.y + gap),
-                     CGPoint(x: p.x + gap, y: p.y - h / 2), CGPoint(x: p.x - gap - w, y: p.y - h / 2)]
+                     CGPoint(x: p.x + gap + 4, y: p.y - h / 2), CGPoint(x: p.x - gap - 4 - w, y: p.y - h / 2)]
         var fallback: CGPoint?
         for s in spots {
             let box = CGRect(x: s.x - 3, y: s.y, width: w + 6, height: h)
