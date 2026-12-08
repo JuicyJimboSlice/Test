@@ -11,6 +11,7 @@
 		B8CCA2A935FB1F5A2418867D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 107A9BB64EDACB4672DA97A6 /* Assets.xcassets */; };
 		EFE5EC9BDFB58A9E613099E1 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C263E5C713FD29EA2BC86545 /* Catalog.swift */; };
 		83EC1382091929C3EE0E651F /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22068518B1E8D5D7A0D2E42F /* Geometry.swift */; };
+		29114C3E4B57E49B3A121290 /* LabelLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31BE9EF77F6BD7C372B41EC /* LabelLayout.swift */; };
 		3C1607B4EC591B1033A36DB5 /* Magnetic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FF563CD5209A1ED27C47239 /* Magnetic.swift */; };
 		A91C175B883EFD0DD9CCE12D /* Orbit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4208DB290D075FC6CDC5DAE /* Orbit.swift */; };
 		FE8D120975C1FD8303224A81 /* AimFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BDFA6ACCA46A85FFD1FCAEF /* AimFeedback.swift */; };
@@ -39,6 +40,7 @@
 		107A9BB64EDACB4672DA97A6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
 		C263E5C713FD29EA2BC86545 /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Catalog.swift"; sourceTree = "<group>"; };
 		22068518B1E8D5D7A0D2E42F /* Geometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Geometry.swift"; sourceTree = "<group>"; };
+		F31BE9EF77F6BD7C372B41EC /* LabelLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LabelLayout.swift"; sourceTree = "<group>"; };
 		8FF563CD5209A1ED27C47239 /* Magnetic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magnetic.swift"; sourceTree = "<group>"; };
 		C4208DB290D075FC6CDC5DAE /* Orbit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Orbit.swift"; sourceTree = "<group>"; };
 		8BDFA6ACCA46A85FFD1FCAEF /* AimFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AimFeedback.swift"; sourceTree = "<group>"; };
@@ -82,6 +84,7 @@
 			children = (
 				C263E5C713FD29EA2BC86545 /* Catalog.swift */,
 				22068518B1E8D5D7A0D2E42F /* Geometry.swift */,
+				F31BE9EF77F6BD7C372B41EC /* LabelLayout.swift */,
 				8FF563CD5209A1ED27C47239 /* Magnetic.swift */,
 				C4208DB290D075FC6CDC5DAE /* Orbit.swift */,
 			);
@@ -238,6 +241,7 @@
 				C124208BECE2F22F61A8327D /* AppModel.swift in Sources */,
 				EFE5EC9BDFB58A9E613099E1 /* Catalog.swift in Sources */,
 				83EC1382091929C3EE0E651F /* Geometry.swift in Sources */,
+				29114C3E4B57E49B3A121290 /* LabelLayout.swift in Sources */,
 				3C1607B4EC591B1033A36DB5 /* Magnetic.swift in Sources */,
 				A91C175B883EFD0DD9CCE12D /* Orbit.swift in Sources */,
 				FE8D120975C1FD8303224A81 /* AimFeedback.swift in Sources */,

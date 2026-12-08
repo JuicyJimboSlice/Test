@@ -96,12 +96,12 @@ struct CameraView: View {
         line(stride(from: 0.0, through: 360, by: 3).map { Look(az: $0, el: 0) }, .white.opacity(0.7), 2)
         line(stride(from: -81.0, through: 81, by: 1.5).map { Geo.look(from: o, to: Geo.stationary(lon: o.lon + $0)) }.filter { $0.el > -2 }, Color(red: 0.49, green: 0.78, blue: 0.95), 3)
 
-        var labels = LabelPlacer()
+        var labels = LabelLayout()
         let sel = model.selected, t = sel.look(from: o, now)
         if t.el > 0 {
             if let p = spot(t), inside(p) {
                 ctx.stroke(circle(p, 20), with: .color(Theme.target), lineWidth: 4)
-                labels.draw(sel.name, at: p, gap: 25, in: ctx, size: size, shade: shade, always: true)
+                labels.draw(sel.name, at: p, gap: 25, in: ctx, size: size, shade: shade, reach: 4, always: true)
                 labels.taken.append(CGRect(x: p.x - 22, y: p.y - 22, width: 44, height: 44))
             } else {
                 let q = pose.project(t, focal: f), a = CGFloat(atan2(q.dy, q.dx)), r = min(size.width, size.height) * 0.36

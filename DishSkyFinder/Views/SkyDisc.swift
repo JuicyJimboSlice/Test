@@ -79,7 +79,7 @@ struct SkyDisc: View {
             ctx.stroke(path(track, size), with: .color(white), style: StrokeStyle(lineWidth: 2, dash: [4, 5]))
         }
 
-        var moving: [(String, CGPoint)] = [], labels = LabelPlacer()
+        var moving: [(String, CGPoint)] = [], labels = LabelLayout()
         for s in satellites where s.id != selected.id {
             let l = s.look(from: observer, now)
             if l.el <= 0 { continue }
@@ -94,14 +94,14 @@ struct SkyDisc: View {
             let p = place(t, size)
             ctx.fill(circle(p, 9), with: .color(Theme.target))
             ctx.stroke(circle(p, 9), with: .color(white), lineWidth: 3)
-            labels.draw(selected.name, at: p, gap: 13, in: ctx, size: size, shade: Theme.deep, always: true)
+            labels.draw(selected.name, at: p, gap: 13, in: ctx, size: size, shade: Theme.deep, reach: 4, always: true)
             labels.taken.append(CGRect(x: p.x - 10, y: p.y - 10, width: 20, height: 20))
         }
         if sun.el > 0 {
             ctx.fill(circle(place(sun, size), 8), with: .color(Theme.sun))
-            labels.draw("Sun", at: place(sun, size), gap: 11, in: ctx, size: size, shade: Theme.deep)
+            labels.draw("Sun", at: place(sun, size), gap: 11, in: ctx, size: size, shade: Theme.deep, reach: 4)
         }
-        for (n, p) in moving { labels.draw(n, at: p, gap: 8, in: ctx, size: size, shade: Theme.deep) }
+        for (n, p) in moving { labels.draw(n, at: p, gap: 8, in: ctx, size: size, shade: Theme.deep, reach: 4, always: true) }
         if let q = pointing { ctx.stroke(circle(place(Look(az: q.az, el: max(0, q.el)), size), 14), with: .color(white), lineWidth: 3) }
     }
 }

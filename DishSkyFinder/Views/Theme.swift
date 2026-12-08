@@ -17,34 +17,21 @@ enum Theme {
     static let figure = Font.system(size: 34, weight: .bold).width(.condensed)
 }
 
-/// Places chart labels so they don't overlap each other or run off the edge.
-struct LabelPlacer {
-    var taken: [CGRect] = []
-
-    /// Keeps labels off a dot.
-    mutating func reserve(_ p: CGPoint, _ r: CGFloat) { taken.append(CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)) }
-
-    mutating func draw(_ name: String, at p: CGPoint, gap: CGFloat, in ctx: GraphicsContext, size: CGSize, shade: Color, always: Bool = false) {
+extension LabelLayout {
+    mutating func draw(_ name: String, at p: CGPoint, gap: CGFloat, in ctx: GraphicsContext, size: CGSize, shade: Color, reach: Int = 1, always: Bool = false) {
         let text = ctx.resolve(Text(name).font(.system(size: 14, weight: .semibold)).foregroundColor(.white))
-        let m = text.measure(in: size), w = m.width, h = m.height
-        let spots = [CGPoint(x: p.x - w / 2, y: p.y - gap - h), CGPoint(x: p.x - w / 2, y: p.y + gap),
-                     CGPoint(x: p.x + gap + 4, y: p.y - h / 2), CGPoint(x: p.x - gap - 4 - w, y: p.y - h / 2)]
-        var fallback: CGPoint?
-        for s in spots {
-            let box = CGRect(x: s.x - 3, y: s.y, width: w + 6, height: h)
-            if box.minX < 2 || box.maxX > size.width - 2 || box.minY < 0 || box.maxY > size.height { continue }
-            if taken.contains(where: { $0.intersects(box) }) { fallback = fallback ?? s; continue }
-            paint(s)
-            return
+        let m = text.measure(in: size)
+        guard let box = place(width: m.width + 6, height: m.height, at: p, gap: gap, in: size, reach: reach, always: always) else { return }
+        // A short line ties the name to its dot when it had to move away.
+        let near = CGPoint(x: min(max(p.x, box.minX), box.maxX), y: min(max(p.y, box.minY), box.maxY))
+        if hypot(near.x - p.x, near.y - p.y) > gap + 4 {
+            var line = Path()
+            line.move(to: p)
+            line.addLine(to: near)
+            ctx.stroke(line, with: .color(.white.opacity(0.8)), lineWidth: 1)
         }
-        if always, let s = fallback { paint(s) }
-
-        func paint(_ s: CGPoint) {
-            let box = CGRect(x: s.x - 3, y: s.y, width: w + 6, height: h)
-            taken.append(box)
-            ctx.fill(Path(roundedRect: box, cornerRadius: 4), with: .color(shade.opacity(0.75)))
-            ctx.draw(text, in: CGRect(x: s.x, y: s.y, width: w, height: h))
-        }
+        ctx.fill(Path(roundedRect: box, cornerRadius: 4), with: .color(shade.opacity(0.75)))
+        ctx.draw(text, in: CGRect(x: box.minX + 3, y: box.minY, width: m.width, height: m.height))
     }
 }
 

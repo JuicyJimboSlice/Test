@@ -94,7 +94,7 @@ struct WorldMapView: View {
                 return (la / Geo.rad, lo)
             }, Theme.target)
         }
-        var movers: [(String, CGPoint)] = [], labels = LabelPlacer()
+        var movers: [(String, CGPoint)] = [], labels = LabelLayout()
         for s in model.charted where s.id != sel.id {
             guard let p = sub(s, now) else { continue }
             let q = spot(p.lat, p.lon, size)
@@ -102,15 +102,17 @@ struct WorldMapView: View {
             labels.reserve(q, s.isFixed ? 2 : 4.5)
             if !s.isFixed { movers.append((s.name, q)) }
         }
+        let you = spot(model.observer.lat, model.observer.lon, size)
+        labels.reserve(you, 4)
         if let p = here {
             let q = spot(p.lat, p.lon, size)
+            labels.reserve(q, 8)
             ctx.fill(circle(q, 7), with: .color(Theme.target))
             ctx.stroke(circle(q, 7), with: .color(.white), lineWidth: 2.5)
-            labels.draw(sel.name, at: q, gap: 10, in: ctx, size: size, shade: Theme.deep, always: true)
+            labels.draw(sel.name, at: q, gap: 10, in: ctx, size: size, shade: Theme.deep, reach: 4, always: true)
         }
-        let you = spot(model.observer.lat, model.observer.lon, size)
         ctx.fill(Path(CGRect(x: you.x - 4, y: you.y - 4, width: 8, height: 8)), with: .color(Theme.sun))
         labels.draw("You", at: you, gap: 7, in: ctx, size: size, shade: Theme.deep)
-        for (n, q) in movers { labels.draw(n, at: q, gap: 7, in: ctx, size: size, shade: Theme.deep) }
+        for (n, q) in movers { labels.draw(n, at: q, gap: 7, in: ctx, size: size, shade: Theme.deep, reach: 5, always: true) }
     }
 }
