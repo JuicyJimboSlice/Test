@@ -1,0 +1,45 @@
+name: iOS build
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Build for iPhone (unsigned)
+        run: |
+          set -o pipefail
+          mkdir -p build/out
+          xcodebuild -project DishSkyFinder.xcodeproj -scheme DishSkyFinder -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/device CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/out/device.log | grep -E 'error:|warning:|BUILD' 
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild -project DishSkyFinder.xcodeproj -scheme DishSkyFinder -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath build/sim CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build/out/simulator.log | grep -E 'error:|BUILD'
+      - name: Run it and take screenshots
+        run: |
+          set -e
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for r, l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for d in l if d['name'].startswith('iPhone')))")
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b
+          xcrun simctl install "$id" build/sim/Build/Products/Debug-iphonesimulator/DishSkyFinder.app
+          for tab in aim satellites map passes camera; do
+            xcrun simctl launch --terminate-running-process "$id" com.dishskyfinder.k7m4q2 -startTab "$tab"
+            sleep 12
+            xcrun simctl spawn "$id" launchctl list | grep -q com.dishskyfinder.k7m4q2 || { echo "::error::The app quit on the $tab screen"; exit 1; }
+            xcrun simctl io "$id" screenshot "build/out/$tab.png"
+          done
+      - name: Keep logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-and-screenshots
+          path: build/out

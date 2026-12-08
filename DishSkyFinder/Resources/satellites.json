@@ -1,0 +1,1374 @@
+{
+ "fixed": [
+  {
+   "id": "g-101DIRECTV 101",
+   "name": "DIRECTV 101",
+   "info": "AT&T T16. Main DIRECTV slot",
+   "lon": -101,
+   "region": "us"
+  },
+  {
+   "id": "g-99.2DIRECTV 99",
+   "name": "DIRECTV 99",
+   "info": "AT&T T11, T14. DIRECTV HD",
+   "lon": -99.2,
+   "region": "us"
+  },
+  {
+   "id": "g-102.8DIRECTV 103",
+   "name": "DIRECTV 103",
+   "info": "AT&T T12, T15. DIRECTV HD",
+   "lon": -102.8,
+   "region": "us"
+  },
+  {
+   "id": "g-119DISH 119",
+   "name": "DISH 119",
+   "info": "EchoStar 14, 15. DISH Western Arc",
+   "lon": -119,
+   "region": "us"
+  },
+  {
+   "id": "g-110DISH 110",
+   "name": "DISH 110",
+   "info": "EchoStar 10, 11, 23, 25. DISH Western Arc",
+   "lon": -110,
+   "region": "us"
+  },
+  {
+   "id": "g-61.5DISH 61.5",
+   "name": "DISH 61.5",
+   "info": "EchoStar 16, 18. DISH Eastern Arc",
+   "lon": -61.5,
+   "region": "us"
+  },
+  {
+   "id": "g-72.7DISH 72.7",
+   "name": "DISH 72.7",
+   "info": "Nimiq 5. DISH Eastern Arc",
+   "lon": -72.7,
+   "region": "us"
+  },
+  {
+   "id": "g-91.1Bell TV 91",
+   "name": "Bell TV 91",
+   "info": "Nimiq 6. Canada",
+   "lon": -91.1,
+   "region": "us"
+  },
+  {
+   "id": "g-82Bell TV 82",
+   "name": "Bell TV 82",
+   "info": "Nimiq 4. Canada",
+   "lon": -82,
+   "region": "us"
+  },
+  {
+   "id": "g-107.3Anik F1R, G1",
+   "name": "Anik F1R, G1",
+   "info": "Canadian TV",
+   "lon": -107.3,
+   "region": "us"
+  },
+  {
+   "id": "g-111.1Anik F2",
+   "name": "Anik F2",
+   "info": "Canadian TV and internet",
+   "lon": -111.1,
+   "region": "us"
+  },
+  {
+   "id": "g-97Galaxy 19",
+   "name": "Galaxy 19",
+   "info": "Popular free-to-air Ku slot",
+   "lon": -97,
+   "region": "us"
+  },
+  {
+   "id": "g-139SES-22",
+   "name": "SES-22",
+   "info": "C-band",
+   "lon": -139,
+   "region": "us"
+  },
+  {
+   "id": "g-133Galaxy 33",
+   "name": "Galaxy 33",
+   "info": "C-band",
+   "lon": -133,
+   "region": "us"
+  },
+  {
+   "id": "g-131SES-21",
+   "name": "SES-21",
+   "info": "C-band",
+   "lon": -131,
+   "region": "us"
+  },
+  {
+   "id": "g-129Galaxy 34, SES-15",
+   "name": "Galaxy 34, SES-15",
+   "info": "C and Ku",
+   "lon": -129,
+   "region": "us"
+  },
+  {
+   "id": "g-127Galaxy 37",
+   "name": "Galaxy 37",
+   "info": "C-band",
+   "lon": -127,
+   "region": "us"
+  },
+  {
+   "id": "g-125Galaxy 30",
+   "name": "Galaxy 30",
+   "info": "C and Ku",
+   "lon": -125,
+   "region": "us"
+  },
+  {
+   "id": "g-123Galaxy 18",
+   "name": "Galaxy 18",
+   "info": "C and Ku",
+   "lon": -123,
+   "region": "us"
+  },
+  {
+   "id": "g-121Galaxy 31",
+   "name": "Galaxy 31",
+   "info": "C-band",
+   "lon": -121,
+   "region": "us"
+  },
+  {
+   "id": "g-105SES-11",
+   "name": "SES-11",
+   "info": "C and Ku",
+   "lon": -105,
+   "region": "us"
+  },
+  {
+   "id": "g-103SES-3, SES-18",
+   "name": "SES-3, SES-18",
+   "info": "C and Ku",
+   "lon": -103,
+   "region": "us"
+  },
+  {
+   "id": "g-101SES-1",
+   "name": "SES-1",
+   "info": "C and Ku",
+   "lon": -101,
+   "region": "us"
+  },
+  {
+   "id": "g-99Galaxy 16",
+   "name": "Galaxy 16",
+   "info": "C and Ku",
+   "lon": -99,
+   "region": "us"
+  },
+  {
+   "id": "g-95Galaxy 3C",
+   "name": "Galaxy 3C",
+   "info": "C and Ku",
+   "lon": -95,
+   "region": "us"
+  },
+  {
+   "id": "g-93.1Galaxy 35",
+   "name": "Galaxy 35",
+   "info": "C-band",
+   "lon": -93.1,
+   "region": "us"
+  },
+  {
+   "id": "g-91Galaxy 32",
+   "name": "Galaxy 32",
+   "info": "C-band",
+   "lon": -91,
+   "region": "us"
+  },
+  {
+   "id": "g-89Galaxy 36",
+   "name": "Galaxy 36",
+   "info": "C-band",
+   "lon": -89,
+   "region": "us"
+  },
+  {
+   "id": "g-87SES-2",
+   "name": "SES-2",
+   "info": "C and Ku",
+   "lon": -87,
+   "region": "us"
+  },
+  {
+   "id": "g-85Galaxy 17",
+   "name": "Galaxy 17",
+   "info": "C and Ku",
+   "lon": -85,
+   "region": "us"
+  },
+  {
+   "id": "g-137GOES 18",
+   "name": "GOES 18",
+   "info": "Weather, GOES West",
+   "lon": -137,
+   "region": "us"
+  },
+  {
+   "id": "g-75.2GOES 19",
+   "name": "GOES 19",
+   "info": "Weather, GOES East",
+   "lon": -75.2,
+   "region": "us"
+  },
+  {
+   "id": "g-115.1Viasat-1",
+   "name": "Viasat-1",
+   "info": "Internet",
+   "lon": -115.1,
+   "region": "com"
+  },
+  {
+   "id": "g-97.1EchoStar 19",
+   "name": "EchoStar 19",
+   "info": "HughesNet internet",
+   "lon": -97.1,
+   "region": "com"
+  },
+  {
+   "id": "g-95.2Jupiter 3",
+   "name": "Jupiter 3",
+   "info": "HughesNet internet",
+   "lon": -95.2,
+   "region": "com"
+  },
+  {
+   "id": "g-69.9Viasat-2",
+   "name": "Viasat-2",
+   "info": "Internet",
+   "lon": -69.9,
+   "region": "com"
+  },
+  {
+   "id": "g-85.2SiriusXM SXM-7, 8, 9",
+   "name": "SiriusXM SXM-7, 8, 9",
+   "info": "Satellite radio",
+   "lon": -85.2,
+   "region": "com"
+  },
+  {
+   "id": "g-116.2SiriusXM SXM-10",
+   "name": "SiriusXM SXM-10",
+   "info": "Satellite radio",
+   "lon": -116.2,
+   "region": "com"
+  },
+  {
+   "id": "g-117Eutelsat 117 West",
+   "name": "Eutelsat 117 West",
+   "info": "Mexico, Latin America",
+   "lon": -117,
+   "region": "la"
+  },
+  {
+   "id": "g-114.9Eutelsat 115 West B",
+   "name": "Eutelsat 115 West B",
+   "info": "Mexico, Latin America",
+   "lon": -114.9,
+   "region": "la"
+  },
+  {
+   "id": "g-78.8Sky Mexico 1",
+   "name": "Sky Mexico 1",
+   "info": "Sky Mexico",
+   "lon": -78.8,
+   "region": "la"
+  },
+  {
+   "id": "g-84Star One D1",
+   "name": "Star One D1",
+   "info": "Brazil",
+   "lon": -84,
+   "region": "la"
+  },
+  {
+   "id": "g-81ARSAT-2",
+   "name": "ARSAT-2",
+   "info": "Argentina",
+   "lon": -81,
+   "region": "la"
+  },
+  {
+   "id": "g-75Star One C3",
+   "name": "Star One C3",
+   "info": "Brazil",
+   "lon": -75,
+   "region": "la"
+  },
+  {
+   "id": "g-71.8ARSAT-1",
+   "name": "ARSAT-1",
+   "info": "Argentina",
+   "lon": -71.8,
+   "region": "la"
+  },
+  {
+   "id": "g-70Star One D2, C4",
+   "name": "Star One D2, C4",
+   "info": "Brazil",
+   "lon": -70,
+   "region": "la"
+  },
+  {
+   "id": "g-66.9SES-10",
+   "name": "SES-10",
+   "info": "Latin America",
+   "lon": -66.9,
+   "region": "la"
+  },
+  {
+   "id": "g-65Star One C2",
+   "name": "Star One C2",
+   "info": "Brazil",
+   "lon": -65,
+   "region": "la"
+  },
+  {
+   "id": "g-61Amazonas 3, 5, Nexus",
+   "name": "Amazonas 3, 5, Nexus",
+   "info": "Latin America",
+   "lon": -61,
+   "region": "la"
+  },
+  {
+   "id": "g-58Intelsat 21",
+   "name": "Intelsat 21",
+   "info": "Americas",
+   "lon": -58,
+   "region": "la"
+  },
+  {
+   "id": "g-55.5Intelsat 34",
+   "name": "Intelsat 34",
+   "info": "Americas",
+   "lon": -55.5,
+   "region": "la"
+  },
+  {
+   "id": "g-47.5SES-14",
+   "name": "SES-14",
+   "info": "Americas",
+   "lon": -47.5,
+   "region": "la"
+  },
+  {
+   "id": "g-43.2Sky Brasil 1",
+   "name": "Sky Brasil 1",
+   "info": "Brazil",
+   "lon": -43.2,
+   "region": "la"
+  },
+  {
+   "id": "g-40.5SES-6",
+   "name": "SES-6",
+   "info": "Atlantic",
+   "lon": -40.5,
+   "region": "la"
+  },
+  {
+   "id": "g-30Hispasat 30W-5, 30W-6",
+   "name": "Hispasat 30W-5, 30W-6",
+   "info": "Spain, Portugal",
+   "lon": -30,
+   "region": "eu"
+  },
+  {
+   "id": "g-22SES-4",
+   "name": "SES-4",
+   "info": "Atlantic",
+   "lon": -22,
+   "region": "eu"
+  },
+  {
+   "id": "g-15Telstar 12 Vantage",
+   "name": "Telstar 12 Vantage",
+   "info": "Atlantic",
+   "lon": -15,
+   "region": "eu"
+  },
+  {
+   "id": "g-8Eutelsat 8 West B",
+   "name": "Eutelsat 8 West B",
+   "info": "Middle East, Africa",
+   "lon": -8,
+   "region": "eu"
+  },
+  {
+   "id": "g-7Nilesat 201, 301",
+   "name": "Nilesat 201, 301",
+   "info": "Middle East, North Africa",
+   "lon": -7,
+   "region": "eu"
+  },
+  {
+   "id": "g-5Eutelsat 5 West B",
+   "name": "Eutelsat 5 West B",
+   "info": "France",
+   "lon": -5,
+   "region": "eu"
+  },
+  {
+   "id": "g-0.8Thor 5, 6, 7",
+   "name": "Thor 5, 6, 7",
+   "info": "Nordics",
+   "lon": -0.8,
+   "region": "eu"
+  },
+  {
+   "id": "g1.9BulgariaSat",
+   "name": "BulgariaSat",
+   "info": "Balkans",
+   "lon": 1.9,
+   "region": "eu"
+  },
+  {
+   "id": "g4.8Astra 4A, SES-5",
+   "name": "Astra 4A, SES-5",
+   "info": "Nordics, Ukraine",
+   "lon": 4.8,
+   "region": "eu"
+  },
+  {
+   "id": "g7Eutelsat 7C",
+   "name": "Eutelsat 7C",
+   "info": "Africa, Turkey",
+   "lon": 7,
+   "region": "eu"
+  },
+  {
+   "id": "g9Eutelsat 9B",
+   "name": "Eutelsat 9B",
+   "info": "Europe",
+   "lon": 9,
+   "region": "eu"
+  },
+  {
+   "id": "g13Hot Bird 13F, 13G",
+   "name": "Hot Bird 13F, 13G",
+   "info": "Europe, Middle East",
+   "lon": 13,
+   "region": "eu"
+  },
+  {
+   "id": "g16Eutelsat 16D",
+   "name": "Eutelsat 16D",
+   "info": "Balkans",
+   "lon": 16,
+   "region": "eu"
+  },
+  {
+   "id": "g19.2Astra 19.2",
+   "name": "Astra 19.2",
+   "info": "Astra 1M, 1N, 1P. Germany, Europe",
+   "lon": 19.2,
+   "region": "eu"
+  },
+  {
+   "id": "g21.6Eutelsat 21B",
+   "name": "Eutelsat 21B",
+   "info": "Europe, Middle East",
+   "lon": 21.6,
+   "region": "eu"
+  },
+  {
+   "id": "g23.5Astra 3B, 3C",
+   "name": "Astra 3B, 3C",
+   "info": "Central Europe",
+   "lon": 23.5,
+   "region": "eu"
+  },
+  {
+   "id": "g26Badr 7, 8, Es'hail 2",
+   "name": "Badr 7, 8, Es'hail 2",
+   "info": "Middle East",
+   "lon": 26,
+   "region": "eu"
+  },
+  {
+   "id": "g28.2Astra 28.2",
+   "name": "Astra 28.2",
+   "info": "Astra 2E, 2F, 2G. UK, Ireland",
+   "lon": 28.2,
+   "region": "eu"
+  },
+  {
+   "id": "g30.5Arabsat 5A, 6A",
+   "name": "Arabsat 5A, 6A",
+   "info": "Middle East",
+   "lon": 30.5,
+   "region": "eu"
+  },
+  {
+   "id": "g36Express AMU1, Eutelsat 36D",
+   "name": "Express AMU1, Eutelsat 36D",
+   "info": "Russia, Africa",
+   "lon": 36,
+   "region": "eu"
+  },
+  {
+   "id": "g39Hellas Sat 3, 4",
+   "name": "Hellas Sat 3, 4",
+   "info": "Greece, Balkans",
+   "lon": 39,
+   "region": "eu"
+  },
+  {
+   "id": "g42Turksat 42",
+   "name": "Turksat 42",
+   "info": "Turksat 3A, 4A, 5B, 6A",
+   "lon": 42,
+   "region": "eu"
+  },
+  {
+   "id": "g46Azerspace-1",
+   "name": "Azerspace-1",
+   "info": "Caucasus",
+   "lon": 46,
+   "region": "eu"
+  },
+  {
+   "id": "g52.5Al Yah 1",
+   "name": "Al Yah 1",
+   "info": "Middle East",
+   "lon": 52.5,
+   "region": "eu"
+  },
+  {
+   "id": "g62Intelsat 39",
+   "name": "Intelsat 39",
+   "info": "Africa, Asia",
+   "lon": 62,
+   "region": "as"
+  },
+  {
+   "id": "g68.5Intelsat 20",
+   "name": "Intelsat 20",
+   "info": "Africa, South Asia",
+   "lon": 68.5,
+   "region": "as"
+  },
+  {
+   "id": "g75ABS-2",
+   "name": "ABS-2",
+   "info": "Asia",
+   "lon": 75,
+   "region": "as"
+  },
+  {
+   "id": "g76.5APSTAR 7",
+   "name": "APSTAR 7",
+   "info": "Asia, Africa",
+   "lon": 76.5,
+   "region": "as"
+  },
+  {
+   "id": "g78.5Thaicom 6, 8",
+   "name": "Thaicom 6, 8",
+   "info": "Thailand",
+   "lon": 78.5,
+   "region": "as"
+  },
+  {
+   "id": "g83GSAT-10, 24, 30",
+   "name": "GSAT-10, 24, 30",
+   "info": "India",
+   "lon": 83,
+   "region": "as"
+  },
+  {
+   "id": "g91.5Measat 3B, 3D",
+   "name": "Measat 3B, 3D",
+   "info": "Malaysia",
+   "lon": 91.5,
+   "region": "as"
+  },
+  {
+   "id": "g93.5GSAT-15, 17",
+   "name": "GSAT-15, 17",
+   "info": "India",
+   "lon": 93.5,
+   "region": "as"
+  },
+  {
+   "id": "g95SES-8, SES-12",
+   "name": "SES-8, SES-12",
+   "info": "South Asia",
+   "lon": 95,
+   "region": "as"
+  },
+  {
+   "id": "g100.5AsiaSat 5",
+   "name": "AsiaSat 5",
+   "info": "Asia",
+   "lon": 100.5,
+   "region": "as"
+  },
+  {
+   "id": "g105.5AsiaSat 7",
+   "name": "AsiaSat 7",
+   "info": "Asia",
+   "lon": 105.5,
+   "region": "as"
+  },
+  {
+   "id": "g108.2SES-7, SES-9",
+   "name": "SES-7, SES-9",
+   "info": "Southeast Asia",
+   "lon": 108.2,
+   "region": "as"
+  },
+  {
+   "id": "g110BSAT, JCSAT-110A",
+   "name": "BSAT, JCSAT-110A",
+   "info": "Japan",
+   "lon": 110,
+   "region": "as"
+  },
+  {
+   "id": "g116Koreasat 6A, 7",
+   "name": "Koreasat 6A, 7",
+   "info": "Korea",
+   "lon": 116,
+   "region": "as"
+  },
+  {
+   "id": "g119.1Bangladesh 1",
+   "name": "Bangladesh 1",
+   "info": "Bangladesh",
+   "lon": 119.1,
+   "region": "as"
+  },
+  {
+   "id": "g122.1AsiaSat 9",
+   "name": "AsiaSat 9",
+   "info": "Asia",
+   "lon": 122.1,
+   "region": "as"
+  },
+  {
+   "id": "g124JCSAT-4B",
+   "name": "JCSAT-4B",
+   "info": "Japan",
+   "lon": 124,
+   "region": "as"
+  },
+  {
+   "id": "g128JCSAT-3A",
+   "name": "JCSAT-3A",
+   "info": "Japan",
+   "lon": 128,
+   "region": "as"
+  },
+  {
+   "id": "g132Vinasat-1, 2",
+   "name": "Vinasat-1, 2",
+   "info": "Vietnam",
+   "lon": 132,
+   "region": "as"
+  },
+  {
+   "id": "g138Telstar 18 Vantage",
+   "name": "Telstar 18 Vantage",
+   "info": "Asia Pacific",
+   "lon": 138,
+   "region": "as"
+  },
+  {
+   "id": "g140.8Himawari-9",
+   "name": "Himawari-9",
+   "info": "Weather",
+   "lon": 140.8,
+   "region": "as"
+  },
+  {
+   "id": "g152Optus D1",
+   "name": "Optus D1",
+   "info": "Australia, New Zealand",
+   "lon": 152,
+   "region": "as"
+  },
+  {
+   "id": "g156Optus 10, D3",
+   "name": "Optus 10, D3",
+   "info": "Australia",
+   "lon": 156,
+   "region": "as"
+  },
+  {
+   "id": "g166Intelsat 19",
+   "name": "Intelsat 19",
+   "info": "Pacific",
+   "lon": 166,
+   "region": "as"
+  },
+  {
+   "id": "g172Eutelsat 172B",
+   "name": "Eutelsat 172B",
+   "info": "Pacific",
+   "lon": 172,
+   "region": "as"
+  },
+  {
+   "id": "g180Intelsat 18",
+   "name": "Intelsat 18",
+   "info": "Pacific",
+   "lon": 180,
+   "region": "as"
+  },
+  {
+   "id": "g-129.2SES-15",
+   "name": "SES-15",
+   "info": "Aviation and government",
+   "lon": -129.2,
+   "region": "com"
+  },
+  {
+   "id": "g-95Intelsat 30, 31",
+   "name": "Intelsat 30, 31",
+   "info": "Latin America",
+   "lon": -95,
+   "region": "com"
+  },
+  {
+   "id": "g-91Intelsat 40e",
+   "name": "Intelsat 40e",
+   "info": "Aviation, North America",
+   "lon": -91,
+   "region": "com"
+  },
+  {
+   "id": "g-88.9Viasat-3",
+   "name": "Viasat-3",
+   "info": "Internet",
+   "lon": -88.9,
+   "region": "com"
+  },
+  {
+   "id": "g-79Viasat-3 F2",
+   "name": "Viasat-3 F2",
+   "info": "Internet",
+   "lon": -79,
+   "region": "com"
+  },
+  {
+   "id": "g-73.8Horizons-2",
+   "name": "Horizons-2",
+   "info": "Intelsat",
+   "lon": -73.8,
+   "region": "com"
+  },
+  {
+   "id": "g-67.1SES-17",
+   "name": "SES-17",
+   "info": "Aviation, the Americas",
+   "lon": -67.1,
+   "region": "com"
+  },
+  {
+   "id": "g-63Telstar 19 Vantage",
+   "name": "Telstar 19 Vantage",
+   "info": "Telesat",
+   "lon": -63,
+   "region": "com"
+  },
+  {
+   "id": "g-55Inmarsat 5-F2",
+   "name": "Inmarsat 5-F2",
+   "info": "Global Xpress Ka-band",
+   "lon": -55,
+   "region": "com"
+  },
+  {
+   "id": "g-53Intelsat 23",
+   "name": "Intelsat 23",
+   "info": "Atlantic",
+   "lon": -53,
+   "region": "com"
+  },
+  {
+   "id": "g-45Intelsat 14",
+   "name": "Intelsat 14",
+   "info": "Atlantic",
+   "lon": -45,
+   "region": "com"
+  },
+  {
+   "id": "g-37.6Telstar 11N",
+   "name": "Telstar 11N",
+   "info": "Telesat",
+   "lon": -37.6,
+   "region": "com"
+  },
+  {
+   "id": "g-34.5Intelsat 35e",
+   "name": "Intelsat 35e",
+   "info": "Atlantic",
+   "lon": -34.5,
+   "region": "com"
+  },
+  {
+   "id": "g-33.5Hylas 4",
+   "name": "Hylas 4",
+   "info": "Europe, Africa",
+   "lon": -33.5,
+   "region": "com"
+  },
+  {
+   "id": "g-20.1Al Yah 3",
+   "name": "Al Yah 3",
+   "info": "Africa, Brazil",
+   "lon": -20.1,
+   "region": "com"
+  },
+  {
+   "id": "g-18Intelsat 37e",
+   "name": "Intelsat 37e",
+   "info": "Atlantic",
+   "lon": -18,
+   "region": "com"
+  },
+  {
+   "id": "g2.7Konnect VHTS",
+   "name": "Konnect VHTS",
+   "info": "Eutelsat internet, Europe",
+   "lon": 2.7,
+   "region": "com"
+  },
+  {
+   "id": "g9KA-SAT 9A",
+   "name": "KA-SAT 9A",
+   "info": "Internet, Europe",
+   "lon": 9,
+   "region": "com"
+  },
+  {
+   "id": "g10Eutelsat 10B",
+   "name": "Eutelsat 10B",
+   "info": "Aviation, maritime",
+   "lon": 10,
+   "region": "com"
+  },
+  {
+   "id": "g11Inmarsat GX5",
+   "name": "Inmarsat GX5",
+   "info": "Global Xpress Ka-band",
+   "lon": 11,
+   "region": "com"
+  },
+  {
+   "id": "g44.3Thuraya-4",
+   "name": "Thuraya-4",
+   "info": "Mobile phone and data",
+   "lon": 44.3,
+   "region": "com"
+  },
+  {
+   "id": "g47.6Al Yah 2",
+   "name": "Al Yah 2",
+   "info": "Yahsat",
+   "lon": 47.6,
+   "region": "com"
+  },
+  {
+   "id": "g56.5Inmarsat 5-F4",
+   "name": "Inmarsat 5-F4",
+   "info": "Global Xpress Ka-band",
+   "lon": 56.5,
+   "region": "com"
+  },
+  {
+   "id": "g62.6Inmarsat 5-F1",
+   "name": "Inmarsat 5-F1",
+   "info": "Global Xpress Ka-band",
+   "lon": 62.6,
+   "region": "com"
+  },
+  {
+   "id": "g66Intelsat 17",
+   "name": "Intelsat 17",
+   "info": "Asia, Africa",
+   "lon": 66,
+   "region": "com"
+  },
+  {
+   "id": "g72.1Intelsat 22",
+   "name": "Intelsat 22",
+   "info": "Asia, Africa",
+   "lon": 72.1,
+   "region": "com"
+  },
+  {
+   "id": "g83.8Inmarsat 6-F1",
+   "name": "Inmarsat 6-F1",
+   "info": "L and Ka-band",
+   "lon": 83.8,
+   "region": "com"
+  },
+  {
+   "id": "g169Horizons 3e",
+   "name": "Horizons 3e",
+   "info": "Intelsat, Pacific",
+   "lon": 169,
+   "region": "com"
+  },
+  {
+   "id": "g179.6Inmarsat 5-F3",
+   "name": "Inmarsat 5-F3",
+   "info": "Global Xpress Ka-band",
+   "lon": 179.6,
+   "region": "com"
+  },
+  {
+   "id": "g-135.2WGS-6",
+   "name": "WGS-6",
+   "info": "USA 244. US wideband, X and Ka",
+   "lon": -135.2,
+   "region": "mil"
+  },
+  {
+   "id": "g-52.5WGS-5",
+   "name": "WGS-5",
+   "info": "USA 243. US wideband, X and Ka",
+   "lon": -52.5,
+   "region": "mil"
+  },
+  {
+   "id": "g-12WGS-9",
+   "name": "WGS-9",
+   "info": "USA 275. US wideband, X and Ka",
+   "lon": -12,
+   "region": "mil"
+  },
+  {
+   "id": "g57.5WGS-2",
+   "name": "WGS-2",
+   "info": "USA 204. US wideband, X and Ka",
+   "lon": 57.5,
+   "region": "mil"
+  },
+  {
+   "id": "g60.3WGS-10",
+   "name": "WGS-10",
+   "info": "USA 291. US wideband, X and Ka",
+   "lon": 60.3,
+   "region": "mil"
+  },
+  {
+   "id": "g88.4WGS-4",
+   "name": "WGS-4",
+   "info": "USA 233. US wideband, X and Ka",
+   "lon": 88.4,
+   "region": "mil"
+  },
+  {
+   "id": "g149.8WGS-8",
+   "name": "WGS-8",
+   "info": "USA 272. US wideband, X and Ka",
+   "lon": 149.8,
+   "region": "mil"
+  },
+  {
+   "id": "g175WGS-7",
+   "name": "WGS-7",
+   "info": "USA 263. US wideband, X and Ka",
+   "lon": 175,
+   "region": "mil"
+  },
+  {
+   "id": "g-30.2SpainSat",
+   "name": "SpainSat",
+   "info": "Spain",
+   "lon": -30.2,
+   "region": "mil"
+  },
+  {
+   "id": "g29SpainSat NG I",
+   "name": "SpainSat NG I",
+   "info": "Spain",
+   "lon": 29,
+   "region": "mil"
+  },
+  {
+   "id": "g-6.5Syracuse 4B",
+   "name": "Syracuse 4B",
+   "info": "France",
+   "lon": -6.5,
+   "region": "mil"
+  },
+  {
+   "id": "g45.5Syracuse 4A",
+   "name": "Syracuse 4A",
+   "info": "France",
+   "lon": 45.5,
+   "region": "mil"
+  },
+  {
+   "id": "g13.2COMSATBw-2",
+   "name": "COMSATBw-2",
+   "info": "Germany",
+   "lon": 13.2,
+   "region": "mil"
+  },
+  {
+   "id": "g63COMSATBw-1",
+   "name": "COMSATBw-1",
+   "info": "Germany",
+   "lon": 63,
+   "region": "mil"
+  },
+  {
+   "id": "g37.8Athena-Fidus",
+   "name": "Athena-Fidus",
+   "info": "France and Italy",
+   "lon": 37.8,
+   "region": "mil"
+  },
+  {
+   "id": "g74GSAT-7",
+   "name": "GSAT-7",
+   "info": "India, navy",
+   "lon": 74,
+   "region": "mil"
+  },
+  {
+   "id": "g62.8GSAT-7A",
+   "name": "GSAT-7A",
+   "info": "India, air force",
+   "lon": 62.8,
+   "region": "mil"
+  },
+  {
+   "id": "g144.1Kirameki-3",
+   "name": "Kirameki-3",
+   "info": "Japan",
+   "lon": 144.1,
+   "region": "mil"
+  }
+ ],
+ "tracked": [
+  {
+   "name": "WGS-1",
+   "info": "USA 195. US wideband, X and Ka",
+   "region": "mil",
+   "line1": "1 32258U 07046A   26341.24057736 -.00000251  00000+0  00000+0 0  9994",
+   "line2": "2 32258   0.0695  89.9331 0000203 221.5078 168.6991  1.00272655 54079",
+   "naked": false
+  },
+  {
+   "name": "WGS-3",
+   "info": "USA 211. US wideband, X and Ka",
+   "region": "mil",
+   "line1": "1 36108U 09068A   26341.43857045  .00000037  00000+0  00000+0 0  9991",
+   "line2": "2 36108   0.2544  84.8653 0000229  17.5091   9.4334  1.00269336 48336",
+   "naked": false
+  },
+  {
+   "name": "MUOS-1",
+   "info": "US narrowband, UHF",
+   "region": "mil",
+   "line1": "1 38093U 12009A   26342.18920928 -.00000116  00000+0  00000+0 0  9998",
+   "line2": "2 38093   5.8326  46.8221 0051321 358.5604 359.6894  1.00273328 54183",
+   "naked": false
+  },
+  {
+   "name": "MUOS-2",
+   "info": "US narrowband, UHF",
+   "region": "mil",
+   "line1": "1 39206U 13036A   26341.92449772  .00000001  00000+0  00000+0 0  9992",
+   "line2": "2 39206   5.3439  45.5489 0058209 183.7575 352.2805  1.00274860 48938",
+   "naked": false
+  },
+  {
+   "name": "MUOS-3",
+   "info": "US narrowband, UHF",
+   "region": "mil",
+   "line1": "1 40374U 15002A   26341.03204536 -.00000116  00000+0  00000+0 0  9992",
+   "line2": "2 40374   4.8580  44.0040 0058955 182.2249 205.6884  1.00271769 43325",
+   "naked": false
+  },
+  {
+   "name": "MUOS-4",
+   "info": "US narrowband, UHF",
+   "region": "mil",
+   "line1": "1 40887U 15044A   26342.20050057 -.00000080  00000+0  00000+0 0  9994",
+   "line2": "2 40887   4.6630  42.9886 0052730 359.2401 181.9540  1.00272133 41301",
+   "naked": false
+  },
+  {
+   "name": "MUOS-5",
+   "info": "US narrowband, UHF. On-orbit spare",
+   "region": "mil",
+   "line1": "1 41622U 16041A   26342.19740486 -.00000132  00000+0  00000+0 0  9998",
+   "line2": "2 41622   1.8483 306.3269 0203392 261.2662 195.4035  1.00271611 38832",
+   "naked": false
+  },
+  {
+   "name": "UFO 10",
+   "info": "USA 146. US UHF",
+   "region": "mil",
+   "line1": "1 25967U 99063A   26341.95708458 -.00000179  00000+0  00000+0 0  9994",
+   "line2": "2 25967   9.9047  26.2793 0005974 247.0006 125.0711  1.00277790 99090",
+   "naked": false
+  },
+  {
+   "name": "UFO 11",
+   "info": "USA 174. US UHF",
+   "region": "mil",
+   "line1": "1 28117U 03057A   26342.08024545 -.00000095  00000+0  00000+0 0  9992",
+   "line2": "2 28117   9.1065  32.9033 0004482 220.3965 287.9210  1.00274112 84196",
+   "naked": false
+  },
+  {
+   "name": "AEHF-1",
+   "info": "USA 214. US protected, EHF",
+   "region": "mil",
+   "line1": "1 36868U 10039A   26341.91278846  .00000157  00000+0  00000+0 0  9996",
+   "line2": "2 36868   8.6576  65.8303 0004230 190.2217 179.2868  1.00278250 55401",
+   "naked": false
+  },
+  {
+   "name": "AEHF-2",
+   "info": "USA 235. US protected, EHF",
+   "region": "mil",
+   "line1": "1 38254U 12019A   26342.02962505 -.00000124  00000+0  00000+0 0  9997",
+   "line2": "2 38254   7.0494  56.1121 0003787 212.6995 162.1701  1.00273191  8733",
+   "naked": false
+  },
+  {
+   "name": "AEHF-3",
+   "info": "USA 246. US protected, EHF",
+   "region": "mil",
+   "line1": "1 39256U 13050A   26342.17813355  .00000041  00000+0  00000+0 0  9997",
+   "line2": "2 39256   5.7176  65.5032 0095458 192.3381 118.9820  1.00272095 47390",
+   "naked": false
+  },
+  {
+   "name": "AEHF-4",
+   "info": "USA 288. US protected, EHF",
+   "region": "mil",
+   "line1": "1 43651U 18079A   26342.16482779 -.00000260  00000+0  00000+0 0  9992",
+   "line2": "2 43651   1.4450   5.5488 0070603 351.1290  72.0967  1.00273711 30042",
+   "naked": false
+  },
+  {
+   "name": "AEHF-5",
+   "info": "USA 292. US protected, EHF",
+   "region": "mil",
+   "line1": "1 44481U 19051A   26342.18414524 -.00000242  00000+0  00000+0 0  9990",
+   "line2": "2 44481   1.3577 351.3431 0032522   0.2318 244.7951  1.00272304 27004",
+   "naked": false
+  },
+  {
+   "name": "AEHF-6",
+   "info": "USA 298. US protected, EHF",
+   "region": "mil",
+   "line1": "1 45465U 20022B   26342.17539286 -.00000281  00000+0  00000+0 0  9998",
+   "line2": "2 45465   2.1856 304.3785 0046612   8.0751 325.3986  1.00269793 24759",
+   "naked": false
+  },
+  {
+   "name": "Skynet 5A",
+   "info": "UK",
+   "region": "mil",
+   "line1": "1 30794U 07007B   26342.18348252 -.00000259  00000+0  00000+0 0  9992",
+   "line2": "2 30794   5.7387  71.5777 0003968 195.2040 331.4243  1.00272064 72445",
+   "naked": false
+  },
+  {
+   "name": "Skynet 5B",
+   "info": "UK",
+   "region": "mil",
+   "line1": "1 32294U 07056B   26340.96886495  .00000151  00000+0  00000+0 0  9993",
+   "line2": "2 32294   5.6844  71.3721 0004034 182.6140 195.6429  1.00270288 69934",
+   "naked": false
+  },
+  {
+   "name": "Skynet 5C",
+   "info": "UK",
+   "region": "mil",
+   "line1": "1 33055U 08030A   26342.10064218 -.00000126  00000+0  00000+0 0  9994",
+   "line2": "2 33055   4.2305  74.8962 0003962 195.1109 185.2731  1.00271513 67701",
+   "naked": false
+  },
+  {
+   "name": "Skynet 5D",
+   "info": "UK",
+   "region": "mil",
+   "line1": "1 39034U 12075A   26342.14314205  .00000116  00000+0  00000+0 0  9997",
+   "line2": "2 39034   0.1161  46.5190 0003841 212.0721 282.5948  1.00273638 50908",
+   "naked": false
+  },
+  {
+   "name": "Inmarsat 4-F1",
+   "info": "Mobile, L-band",
+   "region": "com",
+   "line1": "1 28628U 05009A   26341.60282897  .00000044  00000+0  00000+0 0  9994",
+   "line2": "2 28628   5.4115  42.7915 0002763 223.2839 205.4254  1.00271831 79415",
+   "naked": false
+  },
+  {
+   "name": "Inmarsat 4-F2",
+   "info": "Mobile, L-band",
+   "region": "com",
+   "line1": "1 28899U 05044A   26341.56250456 -.00000248  00000+0  00000+0 0  9991",
+   "line2": "2 28899   5.3212  43.7047 0002734 220.8454 157.8053  1.00271768 77260",
+   "naked": false
+  },
+  {
+   "name": "Inmarsat 4-F3",
+   "info": "Mobile, L-band",
+   "region": "com",
+   "line1": "1 33278U 08039A   26341.40431081 -.00000128  00000+0  00000+0 0  9990",
+   "line2": "2 33278   4.4610  31.9884 0003199 226.9462 224.8135  1.00271826 48280",
+   "naked": false
+  },
+  {
+   "name": "ISS",
+   "info": "Space station. Easy to see by eye",
+   "region": "mv",
+   "line1": "1 25544U 98067A   26341.90668910  .00009063  00000+0  16780-3 0  9997",
+   "line2": "2 25544  51.6297 160.3464 0007272 105.5746 254.6046 15.49777349598681",
+   "naked": true
+  },
+  {
+   "name": "Tiangong",
+   "info": "Chinese space station. Easy to see by eye",
+   "region": "mv",
+   "line1": "1 48274U 21035A   26341.41714828  .00022286  00000+0  26963-3 0  9995",
+   "line2": "2 48274  41.4712 349.2142 0007755  14.8829 345.2237 15.60125029320223",
+   "naked": true
+  },
+  {
+   "name": "Hubble",
+   "info": "Space telescope",
+   "region": "mv",
+   "line1": "1 20580U 90037B   26341.20317325  .00007859  00000+0  23546-3 0  9994",
+   "line2": "2 20580  28.4751 336.4862 0001784 266.3241  93.7151 15.32541049815127",
+   "naked": true
+  },
+  {
+   "name": "NOAA 20",
+   "info": "Polar weather",
+   "region": "mv",
+   "line1": "1 43013U 17073A   26341.11399889  .00000042  00000+0  40928-4 0  9995",
+   "line2": "2 43013  98.7378 279.0695 0001768 104.5384 255.5988 14.19553369469007",
+   "naked": false
+  },
+  {
+   "name": "Terra",
+   "info": "Earth imaging",
+   "region": "mv",
+   "line1": "1 25994U 99068A   26342.16512520  .00000361  00000+0  80824-4 0  9995",
+   "line2": "2 25994  97.9231  24.6106 0002498 139.9636 312.8125 14.62037648435017",
+   "naked": false
+  },
+  {
+   "name": "Landsat 9",
+   "info": "Earth imaging",
+   "region": "mv",
+   "line1": "1 49260U 21088A   26341.17564892  .00000334  00000+0  84240-4 0  9999",
+   "line2": "2 49260  98.2104  49.0777 0001053  98.2418 261.8900 14.57107191276199",
+   "naked": false
+  }
+ ],
+ "cities": [
+  {
+   "name": "Kansas City",
+   "lat": 39.1,
+   "lon": -94.58
+  },
+  {
+   "name": "Atlanta",
+   "lat": 33.75,
+   "lon": -84.39
+  },
+  {
+   "name": "Chicago",
+   "lat": 41.88,
+   "lon": -87.63
+  },
+  {
+   "name": "Dallas",
+   "lat": 32.78,
+   "lon": -96.8
+  },
+  {
+   "name": "Denver",
+   "lat": 39.74,
+   "lon": -104.99
+  },
+  {
+   "name": "Houston",
+   "lat": 29.76,
+   "lon": -95.37
+  },
+  {
+   "name": "Los Angeles",
+   "lat": 34.05,
+   "lon": -118.24
+  },
+  {
+   "name": "Miami",
+   "lat": 25.76,
+   "lon": -80.19
+  },
+  {
+   "name": "Minneapolis",
+   "lat": 44.98,
+   "lon": -93.27
+  },
+  {
+   "name": "New York",
+   "lat": 40.71,
+   "lon": -74.01
+  },
+  {
+   "name": "Phoenix",
+   "lat": 33.45,
+   "lon": -112.07
+  },
+  {
+   "name": "Seattle",
+   "lat": 47.61,
+   "lon": -122.33
+  },
+  {
+   "name": "Toronto",
+   "lat": 43.65,
+   "lon": -79.38
+  },
+  {
+   "name": "Mexico City",
+   "lat": 19.43,
+   "lon": -99.13
+  },
+  {
+   "name": "London",
+   "lat": 51.51,
+   "lon": -0.13
+  },
+  {
+   "name": "Berlin",
+   "lat": 52.52,
+   "lon": 13.4
+  },
+  {
+   "name": "Sydney",
+   "lat": -33.87,
+   "lon": 151.21
+  }
+ ]
+}

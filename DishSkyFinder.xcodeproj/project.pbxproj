@@ -1,0 +1,375 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C124208BECE2F22F61A8327D /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4D9F94AD50E7EA13740C9B3 /* AppModel.swift */; };
+		B8CCA2A935FB1F5A2418867D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 107A9BB64EDACB4672DA97A6 /* Assets.xcassets */; };
+		EFE5EC9BDFB58A9E613099E1 /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = C263E5C713FD29EA2BC86545 /* Catalog.swift */; };
+		83EC1382091929C3EE0E651F /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22068518B1E8D5D7A0D2E42F /* Geometry.swift */; };
+		3C1607B4EC591B1033A36DB5 /* Magnetic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FF563CD5209A1ED27C47239 /* Magnetic.swift */; };
+		A91C175B883EFD0DD9CCE12D /* Orbit.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4208DB290D075FC6CDC5DAE /* Orbit.swift */; };
+		FE8D120975C1FD8303224A81 /* AimFeedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BDFA6ACCA46A85FFD1FCAEF /* AimFeedback.swift */; };
+		8D87BF8691FB8E433646D281 /* CameraService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79608A24DFEFC7E858343747 /* CameraService.swift */; };
+		233229332ABEF9428A791F8E /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84148276B2676AC0B604CFDD /* LocationService.swift */; };
+		B0CBC7005D038B26506F5812 /* MotionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7182EC48BA1D716C16CE1C04 /* MotionService.swift */; };
+		E3F17BE4A6A369CE3447B60B /* DishSkyFinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F637DD338718FCE2912E0734 /* DishSkyFinderApp.swift */; };
+		38C9E1F99C8E04489AE67B61 /* land.json in Resources */ = {isa = PBXBuildFile; fileRef = B7C35A877FB795D2FAEBE86A /* land.json */; };
+		875B3942A59C003D5827AE3A /* satellites.json in Resources */ = {isa = PBXBuildFile; fileRef = 24F488A128458FFA8EAC6AF6 /* satellites.json */; };
+		87832BD7B3CDA0706D845D98 /* wmm2025.json in Resources */ = {isa = PBXBuildFile; fileRef = 3DA14144E4895D834FC76DAE /* wmm2025.json */; };
+		BB0F4C159DFF9F3A47E9E448 /* OrbitBridge.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6951F6EA97C6C31262D7581B /* OrbitBridge.cpp */; };
+		DB2C0D544F8628E9CF9EEB3D /* SGP4.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9AEA53CA1DD8D822320D89EE /* SGP4.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+		6642632349C6723EC961F2AA /* AimView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08ABEC07482E3C7896375EB4 /* AimView.swift */; };
+		70FAB8155D41DCC08D19B623 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7812DCA85FE42FF190CC03CA /* CameraView.swift */; };
+		EF42A65489D73A4D91CBAFDA /* PassesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C295B6E9E1201221D7D1320 /* PassesView.swift */; };
+		90403DE10BAE0FF832D03806 /* SatelliteListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D26F9BBA02B6E20FE2E139EB /* SatelliteListView.swift */; };
+		82A7E0AE45FB2F6701778F6E /* Sheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 502B5482354A3A566973A708 /* Sheets.swift */; };
+		070FFBD9FAE571FBF9C26EF2 /* SkyDisc.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1BC3DB30DFA37F810BEC3BD /* SkyDisc.swift */; };
+		AAA9264656A72160CD68A39B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC10D37B491338C9763153A6 /* Theme.swift */; };
+		E2398994FE5ED6A9242DFE08 /* WorldMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2509969DDBA05E2728075768 /* WorldMapView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		D2A57DC1D883FD21FB995169 /* DishSkyFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DishSkyFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F4D9F94AD50E7EA13740C9B3 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel.swift"; sourceTree = "<group>"; };
+		107A9BB64EDACB4672DA97A6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		C263E5C713FD29EA2BC86545 /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Catalog.swift"; sourceTree = "<group>"; };
+		22068518B1E8D5D7A0D2E42F /* Geometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Geometry.swift"; sourceTree = "<group>"; };
+		8FF563CD5209A1ED27C47239 /* Magnetic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Magnetic.swift"; sourceTree = "<group>"; };
+		C4208DB290D075FC6CDC5DAE /* Orbit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Orbit.swift"; sourceTree = "<group>"; };
+		8BDFA6ACCA46A85FFD1FCAEF /* AimFeedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AimFeedback.swift"; sourceTree = "<group>"; };
+		79608A24DFEFC7E858343747 /* CameraService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraService.swift"; sourceTree = "<group>"; };
+		84148276B2676AC0B604CFDD /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LocationService.swift"; sourceTree = "<group>"; };
+		7182EC48BA1D716C16CE1C04 /* MotionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MotionService.swift"; sourceTree = "<group>"; };
+		93A7E272274CCAE5E7F87C31 /* DishSkyFinder-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "DishSkyFinder-Bridging-Header.h"; sourceTree = "<group>"; };
+		F637DD338718FCE2912E0734 /* DishSkyFinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DishSkyFinderApp.swift"; sourceTree = "<group>"; };
+		B7C35A877FB795D2FAEBE86A /* land.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "land.json"; sourceTree = "<group>"; };
+		24F488A128458FFA8EAC6AF6 /* satellites.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "satellites.json"; sourceTree = "<group>"; };
+		3DA14144E4895D834FC76DAE /* wmm2025.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "wmm2025.json"; sourceTree = "<group>"; };
+		6951F6EA97C6C31262D7581B /* OrbitBridge.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "OrbitBridge.cpp"; sourceTree = "<group>"; };
+		ABE8F2583B5E3A0AB2292637 /* OrbitBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "OrbitBridge.h"; sourceTree = "<group>"; };
+		B6C02F7DD75E0AA8E334BA02 /* SGP4-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SGP4-LICENSE.txt"; sourceTree = "<group>"; };
+		9AEA53CA1DD8D822320D89EE /* SGP4.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = "SGP4.cpp"; sourceTree = "<group>"; };
+		DEF15077A17DA1EA56B5BECB /* SGP4.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "SGP4.h"; sourceTree = "<group>"; };
+		08ABEC07482E3C7896375EB4 /* AimView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AimView.swift"; sourceTree = "<group>"; };
+		7812DCA85FE42FF190CC03CA /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraView.swift"; sourceTree = "<group>"; };
+		7C295B6E9E1201221D7D1320 /* PassesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PassesView.swift"; sourceTree = "<group>"; };
+		D26F9BBA02B6E20FE2E139EB /* SatelliteListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SatelliteListView.swift"; sourceTree = "<group>"; };
+		502B5482354A3A566973A708 /* Sheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Sheets.swift"; sourceTree = "<group>"; };
+		A1BC3DB30DFA37F810BEC3BD /* SkyDisc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SkyDisc.swift"; sourceTree = "<group>"; };
+		EC10D37B491338C9763153A6 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme.swift"; sourceTree = "<group>"; };
+		2509969DDBA05E2728075768 /* WorldMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorldMapView.swift"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4F6F5CC3FCCF73F75AE9CCF4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		72F4658D2EABBB69C642732A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				C263E5C713FD29EA2BC86545 /* Catalog.swift */,
+				22068518B1E8D5D7A0D2E42F /* Geometry.swift */,
+				8FF563CD5209A1ED27C47239 /* Magnetic.swift */,
+				C4208DB290D075FC6CDC5DAE /* Orbit.swift */,
+			);
+			path = "Core";
+			sourceTree = "<group>";
+		};
+		72E54EA5C5B1A51B21BEEE0E /* Device */ = {
+			isa = PBXGroup;
+			children = (
+				8BDFA6ACCA46A85FFD1FCAEF /* AimFeedback.swift */,
+				79608A24DFEFC7E858343747 /* CameraService.swift */,
+				84148276B2676AC0B604CFDD /* LocationService.swift */,
+				7182EC48BA1D716C16CE1C04 /* MotionService.swift */,
+			);
+			path = "Device";
+			sourceTree = "<group>";
+		};
+		A800DB69693B8C153E1601A4 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B7C35A877FB795D2FAEBE86A /* land.json */,
+				24F488A128458FFA8EAC6AF6 /* satellites.json */,
+				3DA14144E4895D834FC76DAE /* wmm2025.json */,
+			);
+			path = "Resources";
+			sourceTree = "<group>";
+		};
+		4D36978F30A8D44F95AFEB43 /* SGP4 */ = {
+			isa = PBXGroup;
+			children = (
+				6951F6EA97C6C31262D7581B /* OrbitBridge.cpp */,
+				ABE8F2583B5E3A0AB2292637 /* OrbitBridge.h */,
+				B6C02F7DD75E0AA8E334BA02 /* SGP4-LICENSE.txt */,
+				9AEA53CA1DD8D822320D89EE /* SGP4.cpp */,
+				DEF15077A17DA1EA56B5BECB /* SGP4.h */,
+			);
+			path = "SGP4";
+			sourceTree = "<group>";
+		};
+		6DB757FEA012AB08B43FA173 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				08ABEC07482E3C7896375EB4 /* AimView.swift */,
+				7812DCA85FE42FF190CC03CA /* CameraView.swift */,
+				7C295B6E9E1201221D7D1320 /* PassesView.swift */,
+				D26F9BBA02B6E20FE2E139EB /* SatelliteListView.swift */,
+				502B5482354A3A566973A708 /* Sheets.swift */,
+				A1BC3DB30DFA37F810BEC3BD /* SkyDisc.swift */,
+				EC10D37B491338C9763153A6 /* Theme.swift */,
+				2509969DDBA05E2728075768 /* WorldMapView.swift */,
+			);
+			path = "Views";
+			sourceTree = "<group>";
+		};
+		ED8BB67FD11456CB47210615 /* DishSkyFinder */ = {
+			isa = PBXGroup;
+			children = (
+				F4D9F94AD50E7EA13740C9B3 /* AppModel.swift */,
+				107A9BB64EDACB4672DA97A6 /* Assets.xcassets */,
+				72F4658D2EABBB69C642732A /* Core */,
+				72E54EA5C5B1A51B21BEEE0E /* Device */,
+				93A7E272274CCAE5E7F87C31 /* DishSkyFinder-Bridging-Header.h */,
+				F637DD338718FCE2912E0734 /* DishSkyFinderApp.swift */,
+				A800DB69693B8C153E1601A4 /* Resources */,
+				4D36978F30A8D44F95AFEB43 /* SGP4 */,
+				6DB757FEA012AB08B43FA173 /* Views */,
+			);
+			path = "DishSkyFinder";
+			sourceTree = "<group>";
+		};
+		FAD58DE7366495DB4650CFEF = {
+			isa = PBXGroup;
+			children = (
+				ED8BB67FD11456CB47210615 /* DishSkyFinder */,
+				86024CAD1E83101D97359D73 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		86024CAD1E83101D97359D73 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D2A57DC1D883FD21FB995169 /* DishSkyFinder.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* DishSkyFinder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F03E3C8A8090E226112AF942 /* Build configuration list for PBXNativeTarget "DishSkyFinder" */;
+			buildPhases = (
+				F2AB5FB218DA8B84623F4557 /* Sources */,
+				4F6F5CC3FCCF73F75AE9CCF4 /* Frameworks */,
+				55B558C7EF820E6E00E5993B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DishSkyFinder;
+			productName = DishSkyFinder;
+			productReference = D2A57DC1D883FD21FB995169 /* DishSkyFinder.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4DC844ABCCFC0D132D087C1C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 406752A6778784F23EE9FDCE /* Build configuration list for PBXProject "DishSkyFinder" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = FAD58DE7366495DB4650CFEF;
+			productRefGroup = 86024CAD1E83101D97359D73 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* DishSkyFinder */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		55B558C7EF820E6E00E5993B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8CCA2A935FB1F5A2418867D /* Assets.xcassets in Resources */,
+				38C9E1F99C8E04489AE67B61 /* land.json in Resources */,
+				875B3942A59C003D5827AE3A /* satellites.json in Resources */,
+				87832BD7B3CDA0706D845D98 /* wmm2025.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F2AB5FB218DA8B84623F4557 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C124208BECE2F22F61A8327D /* AppModel.swift in Sources */,
+				EFE5EC9BDFB58A9E613099E1 /* Catalog.swift in Sources */,
+				83EC1382091929C3EE0E651F /* Geometry.swift in Sources */,
+				3C1607B4EC591B1033A36DB5 /* Magnetic.swift in Sources */,
+				A91C175B883EFD0DD9CCE12D /* Orbit.swift in Sources */,
+				FE8D120975C1FD8303224A81 /* AimFeedback.swift in Sources */,
+				8D87BF8691FB8E433646D281 /* CameraService.swift in Sources */,
+				233229332ABEF9428A791F8E /* LocationService.swift in Sources */,
+				B0CBC7005D038B26506F5812 /* MotionService.swift in Sources */,
+				E3F17BE4A6A369CE3447B60B /* DishSkyFinderApp.swift in Sources */,
+				BB0F4C159DFF9F3A47E9E448 /* OrbitBridge.cpp in Sources */,
+				DB2C0D544F8628E9CF9EEB3D /* SGP4.cpp in Sources */,
+				6642632349C6723EC961F2AA /* AimView.swift in Sources */,
+				70FAB8155D41DCC08D19B623 /* CameraView.swift in Sources */,
+				EF42A65489D73A4D91CBAFDA /* PassesView.swift in Sources */,
+				90403DE10BAE0FF832D03806 /* SatelliteListView.swift in Sources */,
+				82A7E0AE45FB2F6701778F6E /* Sheets.swift in Sources */,
+				070FFBD9FAE571FBF9C26EF2 /* SkyDisc.swift in Sources */,
+				AAA9264656A72160CD68A39B /* Theme.swift in Sources */,
+				E2398994FE5ED6A9242DFE08 /* WorldMapView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		B69466B536F8CE43B6356EC1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = "NO";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = "YES";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				GCC_OPTIMIZATION_LEVEL = "0";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				ONLY_ACTIVE_ARCH = "YES";
+				SDKROOT = "iphoneos";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = "5.0";
+			};
+			name = Debug;
+		};
+		64E1E1CBE1CA8E88EF3A838A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = "NO";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SDKROOT = "iphoneos";
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				SWIFT_VERSION = "5.0";
+				VALIDATE_PRODUCT = "YES";
+			};
+			name = Release;
+		};
+		626726E60BD1215F36719A30 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = "Dish Finder";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = "NO";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Shows satellites over the live camera picture so you can check for obstructions.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Works out where satellites are in the sky from where you are standing.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Tells which way the phone is pointing.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.dishskyfinder.k7m4q2";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = "DishSkyFinder/DishSkyFinder-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Debug;
+		};
+		E7D707A26E7F7B6FF52C489C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_CFBundleDisplayName = "Dish Finder";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = "NO";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Shows satellites over the live camera picture so you can check for obstructions.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Works out where satellites are in the sky from where you are standing.";
+				INFOPLIST_KEY_NSMotionUsageDescription = "Tells which way the phone is pointing.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.dishskyfinder.k7m4q2";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OBJC_BRIDGING_HEADER = "DishSkyFinder/DishSkyFinder-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		406752A6778784F23EE9FDCE /* Build configuration list for PBXProject "DishSkyFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B69466B536F8CE43B6356EC1 /* Debug */,
+				64E1E1CBE1CA8E88EF3A838A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F03E3C8A8090E226112AF942 /* Build configuration list for PBXNativeTarget "DishSkyFinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				626726E60BD1215F36719A30 /* Debug */,
+				E7D707A26E7F7B6FF52C489C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4DC844ABCCFC0D132D087C1C /* Project object */;
+}
