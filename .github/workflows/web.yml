@@ -1,0 +1,51 @@
+name: Publish web app
+on:
+  push:
+    branches: [claude/web-app]
+permissions:
+  contents: read
+concurrency:
+  group: web-app
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PROJECT: ${{ vars.CLOUDFLARE_PROJECT }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the Cloudflare project
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID first."; exit 1
+          fi
+          curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects" > "$RUNNER_TEMP/projects.json"
+          python3 - <<'PY'
+          import json, os, sys
+          d = json.load(open(os.environ["RUNNER_TEMP"] + "/projects.json"))
+          if not d.get("success"):
+              sys.exit("::error::Cloudflare refused: " + "; ".join(f"{e.get('code')} {e.get('message')}" for e in d.get("errors", [])))
+          want, found = os.environ.get("PROJECT", ""), d["result"]
+          # The log is public, so keep the site's address out of it.
+          for p in found:
+              print("::add-mask::" + p["subdomain"])
+          match = [p for p in found if p["name"] == want] if want else found
+          if len(match) != 1:
+              sys.exit(f"::error::Found {len(found)} Pages projects and could not tell which to use. Set the repository variable CLOUDFLARE_PROJECT to the project's name.")
+          p = match[0]
+          if p.get("source"):
+              sys.exit("::error::That project is connected to a Git repository, so it can't take direct uploads.")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"CF_PROJECT={p['name']}\nBRANCH={p['production_branch']}\nSITE=https://{p['subdomain']}\n")
+          print("Project found")
+          PY
+      - name: Publish
+        run: npx --yes wrangler@4.172.0 pages deploy web --project-name "$CF_PROJECT" --branch "$BRANCH" --commit-dirty=true
+      - name: Check the live site
+        run: |
+          for i in $(seq 1 12); do curl -sS "$SITE/sw.js?$i" | cmp -s - web/sw.js && ok=1 && break; sleep 5; done
+          [ -n "$ok" ] || { echo "::error::The new version isn't live yet"; exit 1; }
+          echo "New version is live"
+          echo "Single satellite through the site: $(curl -sS -o /dev/null -w '%{http_code}' "$SITE/ct/sat/25544")"
