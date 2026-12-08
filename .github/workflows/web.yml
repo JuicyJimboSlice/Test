@@ -45,6 +45,8 @@ jobs:
           if good "$RUNNER_TEMP/new.json"; then cp "$RUNNER_TEMP/new.json" web/data/geo.json
           elif curl -sS -m 60 -o "$RUNNER_TEMP/old.json" "$SITE/data/geo.json" && good "$RUNNER_TEMP/old.json"; then cp "$RUNNER_TEMP/old.json" web/data/geo.json; echo "Kept the copy already on the site"
           else echo "::warning::No satellite list to include this time"; fi
+      - name: Include the polar, amateur and Iridium lists
+        run: python3 tools/lists.py
       - name: Publish
         run: npx --yes wrangler@4.172.0 deploy
       - name: Check the live site
@@ -53,5 +55,6 @@ jobs:
           [ -n "$ok" ] || { echo "::error::The new version isn't live yet"; exit 1; }
           echo "New version is live"
           echo "Published list: $(curl -sS -m 40 -o "$RUNNER_TEMP/pub" -w '%{http_code} %{size_download} bytes' "$SITE/data/geo.json")"
+          echo "Published polar lists: $(curl -sS -m 40 -o /dev/null -w '%{http_code} %{size_download} bytes' "$SITE/data/leo.json")"
           echo "Helper, one satellite: $(curl -sS -m 40 -o /dev/null -w '%{http_code}' "$SITE/ct/sat/25544")"
           echo "Helper, full list: $(curl -sS -m 40 -o "$RUNNER_TEMP/geo" -w '%{http_code}' "$SITE/ct/geo") $(head -c 60 "$RUNNER_TEMP/geo" | tr -d '\n')"
