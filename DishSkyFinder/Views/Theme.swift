@@ -21,19 +21,29 @@ enum Theme {
 struct LabelPlacer {
     var taken: [CGRect] = []
 
-    mutating func draw(_ name: String, at p: CGPoint, gap: CGFloat, in ctx: GraphicsContext, size: CGSize, shade: Color) {
+    /// Keeps labels off a dot.
+    mutating func reserve(_ p: CGPoint, _ r: CGFloat) { taken.append(CGRect(x: p.x - r, y: p.y - r, width: r * 2, height: r * 2)) }
+
+    mutating func draw(_ name: String, at p: CGPoint, gap: CGFloat, in ctx: GraphicsContext, size: CGSize, shade: Color, always: Bool = false) {
         let text = ctx.resolve(Text(name).font(.system(size: 14, weight: .semibold)).foregroundColor(.white))
         let m = text.measure(in: size), w = m.width, h = m.height
         let spots = [CGPoint(x: p.x - w / 2, y: p.y - gap - h), CGPoint(x: p.x - w / 2, y: p.y + gap),
                      CGPoint(x: p.x + gap, y: p.y - h / 2), CGPoint(x: p.x - gap - w, y: p.y - h / 2)]
+        var fallback: CGPoint?
         for s in spots {
             let box = CGRect(x: s.x - 3, y: s.y, width: w + 6, height: h)
             if box.minX < 2 || box.maxX > size.width - 2 || box.minY < 0 || box.maxY > size.height { continue }
-            if taken.contains(where: { $0.intersects(box) }) { continue }
+            if taken.contains(where: { $0.intersects(box) }) { fallback = fallback ?? s; continue }
+            paint(s)
+            return
+        }
+        if always, let s = fallback { paint(s) }
+
+        func paint(_ s: CGPoint) {
+            let box = CGRect(x: s.x - 3, y: s.y, width: w + 6, height: h)
             taken.append(box)
             ctx.fill(Path(roundedRect: box, cornerRadius: 4), with: .color(shade.opacity(0.75)))
             ctx.draw(text, in: CGRect(x: s.x, y: s.y, width: w, height: h))
-            return
         }
     }
 }

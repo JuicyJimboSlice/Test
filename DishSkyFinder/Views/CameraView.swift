@@ -29,7 +29,8 @@ struct CameraView: View {
             }
         }
         .ignoresSafeArea(edges: .top)
-        .onAppear { camera.start(); feedback.prepare() }
+        .onAppear { camera.start(); feedback.prepare(); Diagnostics.note("shown camera") }
+        .onChange(of: camera.state) { _, s in Diagnostics.note("camera \(s)") }
         .onDisappear { camera.stop() }
         .onChange(of: phase) { _, p in
             guard model.tab == .camera else { return }
@@ -92,7 +93,7 @@ struct CameraView: View {
         if t.el > 0 {
             if let p = spot(t), inside(p) {
                 ctx.stroke(circle(p, 20), with: .color(Theme.target), lineWidth: 4)
-                labels.draw(sel.name, at: p, gap: 25, in: ctx, size: size, shade: shade)
+                labels.draw(sel.name, at: p, gap: 25, in: ctx, size: size, shade: shade, always: true)
                 labels.taken.append(CGRect(x: p.x - 22, y: p.y - 22, width: 44, height: 44))
             } else {
                 let q = pose.project(t, focal: f), a = CGFloat(atan2(q.dy, q.dx)), r = min(size.width, size.height) * 0.36

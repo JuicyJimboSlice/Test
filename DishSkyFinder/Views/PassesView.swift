@@ -75,5 +75,6 @@ struct PassesView: View {
         if Task.isCancelled { return }
         days = found
         working = false
+        Diagnostics.note("shown passes, \(found.reduce(0) { $0 + $1.items.count }) listed")
     }
 }

@@ -79,23 +79,24 @@ struct SkyDisc: View {
             ctx.stroke(path(track, size), with: .color(white), style: StrokeStyle(lineWidth: 2, dash: [4, 5]))
         }
 
-        var moving: [(String, CGPoint)] = []
+        var moving: [(String, CGPoint)] = [], labels = LabelPlacer()
         for s in satellites where s.id != selected.id {
             let l = s.look(from: observer, now)
             if l.el <= 0 { continue }
             let p = place(l, size)
             ctx.fill(circle(p, s.isFixed ? 3.2 : 5), with: .color(white))
+            labels.reserve(p, s.isFixed ? 3 : 5)
             if !s.isFixed { moving.append((s.name, p)) }
         }
-        var labels = LabelPlacer()
+        let sun = Geo.look(from: observer, to: Geo.sun(now))
+        if sun.el > 0 { labels.reserve(place(sun, size), 8) }
         if t.el > 0 {
             let p = place(t, size)
             ctx.fill(circle(p, 9), with: .color(Theme.target))
             ctx.stroke(circle(p, 9), with: .color(white), lineWidth: 3)
-            labels.draw(selected.name, at: p, gap: 13, in: ctx, size: size, shade: Theme.deep)
+            labels.draw(selected.name, at: p, gap: 13, in: ctx, size: size, shade: Theme.deep, always: true)
             labels.taken.append(CGRect(x: p.x - 10, y: p.y - 10, width: 20, height: 20))
         }
-        let sun = Geo.look(from: observer, to: Geo.sun(now))
         if sun.el > 0 {
             ctx.fill(circle(place(sun, size), 8), with: .color(Theme.sun))
             labels.draw("Sun", at: place(sun, size), gap: 11, in: ctx, size: size, shade: Theme.deep)

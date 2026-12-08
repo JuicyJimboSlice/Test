@@ -10,7 +10,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-26-intel
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Show Xcode version
@@ -31,12 +31,17 @@ jobs:
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id" -b
           xcrun simctl install "$id" build/sim/Build/Products/Debug-iphonesimulator/DishSkyFinder.app
+          app=com.dishskyfinder.k7m4q2
+          xcrun simctl privacy "$id" grant camera "$app" || true
+          notes="$(xcrun simctl get_app_container "$id" "$app" data)/Documents/diagnostics.txt"
           for tab in aim satellites map passes camera; do
-            xcrun simctl launch --terminate-running-process "$id" com.dishskyfinder.k7m4q2 -startTab "$tab"
-            sleep 12
-            xcrun simctl spawn "$id" launchctl list | grep -q com.dishskyfinder.k7m4q2 || { echo "::error::The app quit on the $tab screen"; exit 1; }
+            xcrun simctl launch --terminate-running-process "$id" "$app" -startTab "$tab"
+            for i in $(seq 1 60); do grep -q "shown $tab" "$notes" 2>/dev/null && break; sleep 2; done
+            grep -q "shown $tab" "$notes" || { echo "::error::The $tab screen never appeared"; cat "$notes" || true; exit 1; }
+            sleep 15
             xcrun simctl io "$id" screenshot "build/out/$tab.png"
           done
+          echo "--- app notes"; cat "$notes"; cp "$notes" build/out/
       - name: Keep logs and screenshots
         if: always()
         uses: actions/upload-artifact@v4

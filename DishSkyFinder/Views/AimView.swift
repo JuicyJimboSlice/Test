@@ -2,12 +2,13 @@ import SwiftUI
 
 struct LocationButton: View {
     @EnvironmentObject var model: AppModel
+    var prominent = false
     @State private var showing = false
 
     var body: some View {
         let o = model.observer
         Button { showing = true } label: {
-            Label(o.isExample ? "Set location" : (o.name.isEmpty ? String(format: "%.2f, %.2f", o.lat, o.lon) : o.name), systemImage: "location")
+            Label(prominent ? "Set your location" : o.isExample ? "Set location" : (o.name.isEmpty ? String(format: "%.2f, %.2f", o.lat, o.lon) : o.name), systemImage: "location")
                 .labelStyle(.titleAndIcon)
         }
         .sheet(isPresented: $showing) { LocationSheet() }
@@ -29,7 +30,7 @@ struct AimView: View {
                 .toolbar { ToolbarItem(placement: .topBarTrailing) { LocationButton() } }
         }
         .sheet(isPresented: $editing) { EditSheet(satellite: model.selected) }
-        .onAppear { feedback.prepare() }
+        .onAppear { feedback.prepare(); Diagnostics.note("shown aim") }
     }
 
     private func content(_ now: Date) -> some View {
@@ -40,6 +41,7 @@ struct AimView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text([s.slot, s.info].compactMap { $0 }.joined(separator: ". ") + (o.isExample ? "\nExample location: \(o.name)" : ""))
                     .font(.subheadline).foregroundStyle(.secondary)
+                if o.isExample { LocationButton(prominent: true).buttonStyle(.borderedProminent) }
                 SkyDisc(satellites: model.charted, selected: s, observer: o, now: now, pointing: p,
                         heading: model.saved.rotates ? (p?.az ?? 0) : 0, onPick: { model.select($0) })
                     .frame(maxWidth: .infinity)

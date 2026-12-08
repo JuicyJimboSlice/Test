@@ -199,5 +199,18 @@ final class AppModel: ObservableObject {
         rebuild()
         status = problems.isEmpty ? "" : "Couldn't update " + problems.joined(separator: " or ") + ". Using saved data."
         isUpdating = false
+        Diagnostics.note("update: \(liveCount) from CelesTrak, moving \(saved.movingUpdated == nil ? "not updated" : "updated from " + saved.source). \(status)")
+    }
+}
+
+/// Progress notes for the build server. Does nothing in the released app.
+enum Diagnostics {
+    static func note(_ text: String) {
+        #if DEBUG
+        guard UserDefaults.standard.string(forKey: "startTab") != nil else { return }
+        let file = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("diagnostics.txt")
+        let old = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+        try? (old + text + "\n").write(to: file, atomically: true, encoding: .utf8)
+        #endif
     }
 }

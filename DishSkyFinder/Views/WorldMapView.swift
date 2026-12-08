@@ -54,6 +54,7 @@ struct WorldMapView: View {
             .navigationTitle(model.selected.name)
             .navigationBarTitleDisplayMode(.inline)
         }
+        .onAppear { Diagnostics.note("shown map") }
     }
 
     private func pick(_ tap: CGPoint, _ size: CGSize, _ t: Date) {
@@ -98,13 +99,14 @@ struct WorldMapView: View {
             guard let p = sub(s, now) else { continue }
             let q = spot(p.lat, p.lon, size)
             ctx.fill(circle(q, s.isFixed ? 2 : 4.5), with: .color(.white))
+            labels.reserve(q, s.isFixed ? 2 : 4.5)
             if !s.isFixed { movers.append((s.name, q)) }
         }
         if let p = here {
             let q = spot(p.lat, p.lon, size)
             ctx.fill(circle(q, 7), with: .color(Theme.target))
             ctx.stroke(circle(q, 7), with: .color(.white), lineWidth: 2.5)
-            labels.draw(sel.name, at: q, gap: 10, in: ctx, size: size, shade: Theme.deep)
+            labels.draw(sel.name, at: q, gap: 10, in: ctx, size: size, shade: Theme.deep, always: true)
         }
         let you = spot(model.observer.lat, model.observer.lon, size)
         ctx.fill(Path(CGRect(x: you.x - 4, y: you.y - 4, width: 8, height: 8)), with: .color(Theme.sun))

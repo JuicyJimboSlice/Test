@@ -88,6 +88,7 @@ struct SatelliteListView: View {
             }
             .searchable(text: $query, prompt: "Name, service, longitude or frequency")
             .navigationTitle("Satellites")
+            .onAppear { Diagnostics.note("shown satellites") }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
