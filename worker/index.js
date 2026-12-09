@@ -42,9 +42,10 @@ async function celestrak(request, path, ctx) {
 // Sign-in and sign-out only count when sent from this site's own page, so another site can't trigger them.
 const ours = (req, url) => { const o = req.headers.get('origin'); return o ? o === url.origin : req.headers.get('sec-fetch-site') === 'same-origin' };
 // Password tries are limited per connection by Cloudflare's rate limiter (LOGIN_LIMIT in wrangler.toml).
+let limitState = 'not checked';
 async function tooMany(req, env) {
-  if (!env.LOGIN_LIMIT) return false;
-  try { return !(await env.LOGIN_LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || 'unknown' })).success } catch { return false }
+  if (!env.LOGIN_LIMIT) { limitState = 'missing'; return false }
+  try { const r = await env.LOGIN_LIMIT.limit({ key: 'login:' + (req.headers.get('cf-connecting-ip') || 'unknown') }); limitState = r.success ? 'ok' : 'over'; return !r.success } catch (e) { limitState = 'error ' + e.message; return false }
 }
 export default {
   async fetch(req, env, ctx) {
@@ -55,7 +56,7 @@ export default {
       if (!ours(req, url)) return new Response('Sign in from the app\'s own page.', { status: 403, headers: { 'cache-control': 'no-store' } });
       if (await tooMany(req, env)) return page('Too many tries. Wait a minute, then try again.', 429);
       const p = String((await req.formData().catch(() => null))?.get('p') || '');
-      if (!same(await sign(pass, 'check|' + p), await sign(pass, 'check|' + pass))) { await new Promise(r => setTimeout(r, 1500)); return page('That password is not right.', 401) }
+      if (!same(await sign(pass, 'check|' + p), await sign(pass, 'check|' + pass))) { await new Promise(r => setTimeout(r, 1500)); const w = page('That password is not right.', 401); w.headers.set('x-limit', limitState); return w }
       const exp = String(Date.now() + YEAR);
       return new Response(null, { status: 303, headers: { location: '/', 'cache-control': 'no-store', 'set-cookie': `dsf=${exp}.${await sign(pass, exp)}; Max-Age=${YEAR / 1000}; Path=/; Secure; HttpOnly; SameSite=Lax` } });
     }
