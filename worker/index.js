@@ -1,3 +1,4 @@
+import { DurableObject } from 'cloudflare:workers';
 // Password gate for Dish Sky Finder, plus a helper that fetches orbit data from CelesTrak (two fixed queries only).
 // The password is a Cloudflare secret named SAT_PASSWORD; it is never in this repository.
 // A correct password sets a signed cookie for a year. Changing the password signs every phone out.
@@ -41,12 +42,15 @@ async function celestrak(request, path, ctx) {
 }
 // Sign-in and sign-out only count when sent from this site's own page, so another site can't trigger them.
 const ours = (req, url) => { const o = req.headers.get('origin'); return o ? o === url.origin : req.headers.get('sec-fetch-site') === 'same-origin' };
-// Password tries are limited per connection by Cloudflare's rate limiter (LOGIN_LIMIT in wrangler.toml).
-let limitState = 'not checked';
-async function tooMany(req, env) {
-  if (!env.LOGIN_LIMIT) { limitState = 'missing'; return false }
-  try { const r = await env.LOGIN_LIMIT.limit({ key: 'login:' + (req.headers.get('cf-connecting-ip') || 'unknown') }); limitState = r.success ? 'ok' : 'over'; return !r.success } catch (e) { limitState = 'error ' + e.message; return false }
+// Wrong-password counters kept by Cloudflare (a Durable Object). Per connection: 8 wrong in 15 minutes locks it for the
+// rest of that window. Everyone together: 60 wrong in an hour pauses new sign-ins. Phones already signed in are unaffected.
+export class Guard extends DurableObject {
+  async wait(max, win) { const now = Date.now(), a = ((await this.ctx.storage.get('f')) || []).filter(t => now - t < win); return a.length >= max ? Math.ceil((a[0] + win - now) / 6e4) : 0 }
+  async fail(win) { const now = Date.now(), a = ((await this.ctx.storage.get('f')) || []).filter(t => now - t < win); a.push(now); await this.ctx.storage.put('f', a.slice(-200)) }
+  async clear() { await this.ctx.storage.delete('f') }
 }
+const LIM = { ip: [8, 15 * 6e4], all: [60, 60 * 6e4] };
+const guards = (req, env) => env.GUARD ? { ip: env.GUARD.get(env.GUARD.idFromName('ip:' + (req.headers.get('cf-connecting-ip') || 'unknown'))), all: env.GUARD.get(env.GUARD.idFromName('all')) } : null;
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), pass = env.SAT_PASSWORD || '';
@@ -54,9 +58,11 @@ export default {
     if (!pass) return new Response('The password has not been set up yet. Add a secret named SAT_PASSWORD to this Worker in Cloudflare.', { status: 503, headers: { 'content-type': 'text/plain;charset=utf-8', 'cache-control': 'no-store' } });
     if (url.pathname === '/login' && req.method === 'POST') {
       if (!ours(req, url)) return new Response('Sign in from the app\'s own page.', { status: 403, headers: { 'cache-control': 'no-store' } });
-      if (await tooMany(req, env)) return page('Too many tries. Wait a minute, then try again.', 429);
+      const G = guards(req, env), wait = G ? Math.max(await G.ip.wait(...LIM.ip), await G.all.wait(...LIM.all)) : 0;
+      if (wait) return page(`Too many wrong passwords. Try again in ${wait} minute${wait > 1 ? 's' : ''}.`, 429);
       const p = String((await req.formData().catch(() => null))?.get('p') || '');
-      if (!same(await sign(pass, 'check|' + p), await sign(pass, 'check|' + pass))) { await new Promise(r => setTimeout(r, 1500)); const w = page('That password is not right.', 401); w.headers.set('x-limit', limitState); return w }
+      if (!same(await sign(pass, 'check|' + p), await sign(pass, 'check|' + pass))) { if (G) await Promise.all([G.ip.fail(LIM.ip[1]), G.all.fail(LIM.all[1])]); await new Promise(r => setTimeout(r, 1500)); return page('That password is not right.', 401) }
+      if (G) await G.ip.clear();
       const exp = String(Date.now() + YEAR);
       return new Response(null, { status: 303, headers: { location: '/', 'cache-control': 'no-store', 'set-cookie': `dsf=${exp}.${await sign(pass, exp)}; Max-Age=${YEAR / 1000}; Path=/; Secure; HttpOnly; SameSite=Lax` } });
     }

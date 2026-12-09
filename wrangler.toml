@@ -9,11 +9,11 @@ directory = "./web/"
 binding = "ASSETS"
 run_worker_first = true
 
-# Up to 10 password tries a minute from each connection.
-[[ratelimits]]
-name = "LOGIN_LIMIT"
-namespace_id = "1001"
+# Wrong-password counters (see Guard in worker/index.js)
+[[durable_objects.bindings]]
+name = "GUARD"
+class_name = "Guard"
 
-  [ratelimits.simple]
-  limit = 10
-  period = 60
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Guard"]
