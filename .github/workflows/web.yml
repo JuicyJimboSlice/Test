@@ -67,4 +67,5 @@ jobs:
           echo "$codes" | grep -q 429 && echo "Repeated wrong passwords are blocked" || { echo "::error::Repeated wrong passwords were not blocked"; exit 1; }
           echo "Password gate is working"
           echo "Published list: $(curl -sS -m 40 -o "$RUNNER_TEMP/pub" -w '%{http_code} %{size_download} bytes' "$SITE/data/geo.json")"
+          echo "Published Starlink: $(curl -sS -m 60 -o /dev/null -w '%{http_code} %{size_download} bytes' "$SITE/data/starlink.json")"
           echo "Published polar lists: $(curl -sS -m 40 -o /dev/null -w '%{http_code} %{size_download} bytes' "$SITE/data/leo.json")"

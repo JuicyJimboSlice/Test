@@ -4,7 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 // A correct password sets a signed cookie for a year. Changing the password signs every phone out.
 // Open without it: the app icon and manifest, the offline helper sw.js (so phones can update to the signed-in version),
 // and the published copies of CelesTrak's public satellite lists.
-const OPEN = new Set(['/manifest.webmanifest', '/icon-180.png', '/icon-512.png', '/sw.js', '/data/geo.json', '/data/leo.json']);
+const OPEN = new Set(['/manifest.webmanifest', '/icon-180.png', '/icon-512.png', '/sw.js', '/data/geo.json', '/data/leo.json', '/data/starlink.json']);
 const YEAR = 365 * 864e5, enc = new TextEncoder(), BASE = 'https://celestrak.org/NORAD/elements/gp.php?';
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 async function sign(pass, msg) {

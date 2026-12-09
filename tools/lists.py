@@ -1,4 +1,4 @@
-"""Saves CelesTrak's polar, amateur and Iridium lists for the app, keeping the site's copy of any list that can't be downloaded."""
+"""Saves CelesTrak's low-orbit group lists, and Starlink separately, keeping the site's copy of any list that can't be downloaded."""
 import json, os, sys, time, urllib.error, urllib.request
 
 KEEP = ["OBJECT_NAME", "OBJECT_ID", "EPOCH", "MEAN_MOTION", "ECCENTRICITY", "INCLINATION", "RA_OF_ASC_NODE", "ARG_OF_PERICENTER",
@@ -13,7 +13,7 @@ try:
 except Exception:
     old = {}
 out = {}
-for g in ["weather", "resource", "amateur", "iridium-NEXT"]:
+for g in ["weather", "resource", "amateur", "iridium-NEXT", "globalstar", "orbcomm", "oneweb", "gps-ops", "galileo"]:
     for wait in (15, 45, 0):
         try:
             d = get(f"https://celestrak.org/NORAD/elements/gp.php?GROUP={g}&FORMAT=json")
@@ -32,3 +32,26 @@ for g in ["weather", "resource", "amateur", "iridium-NEXT"]:
 names = {s["NORAD_CAT_ID"]: s["OBJECT_NAME"] for l in out.values() for s in l}
 for i in RADIO: print("radio", i, names.get(i, "not listed"))
 if out: json.dump(out, open("web/data/leo.json", "w"), separators=(",", ":"))
+
+# Starlink is too large to share a file with the others.
+star = None
+for wait in (20, 60, 0):
+    try:
+        d = get("https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=json")
+        if len(d) > 1000 and "MEAN_MOTION" in d[0]:
+            star = [{k: s[k] for k in KEEP} for s in d]
+        break
+    except urllib.error.HTTPError as e:
+        print("starlink answered", e.code)
+        if e.code < 500: break
+    except Exception as e:
+        print("starlink", type(e).__name__)
+    time.sleep(wait)
+if star is None:
+    try:
+        star = get(os.environ["SITE"] + "/data/starlink.json"); print("starlink kept from the site")
+    except Exception:
+        star = None
+if star:
+    json.dump(star, open("web/data/starlink.json", "w"), separators=(",", ":"))
+    print("starlink", len(star), "satellites,", os.path.getsize("web/data/starlink.json") // 1024, "KB")
