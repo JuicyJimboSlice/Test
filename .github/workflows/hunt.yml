@@ -62,6 +62,8 @@ jobs:
           t Towns "$L/LIO_Open01/MapServer/35/query?$E&where=1%3D1&outFields=OBJECTID"; n
           D='[out:json][timeout:20];way["landuse"="farmland"](around:3000,46.6,-81);out tags bb 20;'
           for u in overpass-api.de overpass.private.coffee; do t "Habitat $u" --data-urlencode "data=$D" "https://$u/api/interpreter"; head -c 250 b; echo; sleep 3; done
+          t 'Ontario topo' 'https://ws.lioservices.lrc.gov.on.ca/arcgis1/rest/services/LIO_Cartographic/LIO_Topographic/MapServer/tile/13/2884/2250'
+          t 'Leaflet' https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js
           t Topo https://a.tile.opentopomap.org/10/281/361.png
           t Satellite https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/361/281
           t Street https://tile.openstreetmap.org/10/281/361.png
