@@ -408,15 +408,14 @@ $('areas').onclick=async e=>{const{av,ad}=e.target.dataset;if(saving)return;if(a
 new ResizeObserver(()=>{if(tab=='times'&&sc.length)dial()}).observe($('dial'));setInterval(()=>{if(tab=='times'&&!sel&&!document.hidden)times()},6e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 render();load();if(!inFrame&&'serviceWorker'in navigator&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active?.postMessage('pics'),4000)).catch(()=>{});
 
-/* Trip plan and check-in. The plan goes out by text or share before signal is lost. While the app is open it warns 30 min before and at the time given.
-   Phones do not let a web app alarm while closed, so the plan also offers a calendar event with an alarm. */
+/* Trip plan and check-in. The plan goes out by text or share before signal is lost. The bar on Today counts down and turns red once you're past the time. */
 let trip=store.get('trip',null);
 const tpPlaces=()=>{const o=[];if(pos)o.push(['here','My location now',pos]);marks.forEach((m,i)=>o.push(['m'+i,(m.n||KIND[m.k][0])+' (mark)',m]));mine.forEach((m,i)=>o.push(['s'+i,(m.n||'Spot')+' (my spot)',m]));(found||[]).forEach((m,i)=>o.push(['f'+i,`Pin ${i+1}: ${HAB[m.ty]} (found)`,m]));if(loc.w)o.push(['w','Somewhere in WMU '+wn(),null]);return o};
 const gmap=p=>`https://maps.google.com/?q=${p.la.toFixed(5)},${p.lo.toFixed(5)}`,tdt=t=>part(t,{weekday:'short',month:'short',day:'numeric'})+' '+hm(t);
 function tripMsg(T){const L=[`Hunting trip plan${T.who?' – '+T.who:''}`,`Went in: ${tdt(T.at)}`,`Back out by: ${tdt(T.back)}`];
  if(T.pk)L.push(`Parked: ${T.pk.n}, ${T.pk.la.toFixed(5)}, ${T.pk.lo.toFixed(5)}`,gmap(T.pk));
  if(T.go){L.push(`Heading to: ${T.go.n}`+(T.go.la!=null?`, ${T.go.la.toFixed(5)}, ${T.go.lo.toFixed(5)}`:''));if(T.go.la!=null){if(T.pk){const g=geo(T.pk,T.go);L.push(`(${dist(g.d)} ${d8(g.b)} of where I parked)`)}L.push(gmap(T.go))}}
- if(loc.w)L.push('WMU '+wn());if(T.no)L.push('Notes: '+T.no);L.push(`If you haven't heard from me by ${hm(T.back+H)}, call me. If I don't answer, call 911 and read them this message.`);return L.join('\n')}
+ if(loc.w)L.push('WMU '+wn());if(T.no)L.push('Notes: '+T.no);L.push(`If you haven't heard from me by ${hm(T.back+H)}, call me.`);return L.join('\n')}
 function tripRead(){const P=Object.fromEntries(tpPlaces().map(x=>[x[0],x])),pl=k=>{const x=P[k];if(!x)return null;return x[2]?{n:x[1].replace(/ \((mark|my spot|found)\)$/,''),la:x[2].la,lo:x[2].lo}:{n:x[1]}};
  return{at:Date.now(),back:fromLocal($('tback').value),pk:pl($('tpk').value),go:pl($('tgo').value),who:$('twho').value.trim(),ph:$('tph').value.trim(),no:$('tno').value.trim()}}
 function tripOpen(){const o=tpPlaces(),op=(sel)=>`<option value="">Not given</option>`+o.map(x=>`<option value="${x[0]}"${x[0]==sel?' selected':''}>${esc(x[1])}</option>`).join('');
@@ -425,21 +424,16 @@ function tripOpen(){const o=tpPlaces(),op=(sel)=>`<option value="">Not given</op
 const tprev=()=>{const T=tripRead();$('tprev').textContent=T.back?tripMsg(T):''};
 ['tpk','tgo','tback','twho','tno'].forEach(i=>$(i).addEventListener('input',tprev));
 const sms=(ph,body)=>{location.href=`sms:${encodeURIComponent(ph||'')}?&body=${encodeURIComponent(body)}`};
-function tripStart(T){if(!T.back||T.back<Date.now()+5*6e4){alert('Set a back-by time later today or tomorrow.');return false}T.msg=tripMsg(T);trip=T;store.set('trip',T);store.set('tlast',{who:T.who,ph:T.ph});$('dtrip').close();tripUI();try{if(window.Notification&&Notification.permission=='default')Notification.requestPermission()}catch{}return true}
+function tripStart(T){if(!T.back||T.back<Date.now()+5*6e4){alert('Set a back-by time later today or tomorrow.');return false}T.msg=tripMsg(T);trip=T;store.set('trip',T);store.set('tlast',{who:T.who,ph:T.ph});$('dtrip').close();tripUI();return true}
 $('ftrip').onsubmit=e=>{e.preventDefault();const T=tripRead();if(tripStart(T))sms(T.ph,T.msg)};
 $('tshare').onclick=async()=>{const T=tripRead();if(!tripStart(T))return;try{if(navigator.share)await navigator.share({text:T.msg});else{await navigator.clipboard.writeText(T.msg);alert('Trip plan copied. Paste it into a text or email.')}}catch{}};
-function ics(T){const z=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,''),e=x=>x.replace(/[\\,;]/g,m=>'\\'+m).replace(/\n/g,'\\n');
- const c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ontario Hunt Finder//EN','BEGIN:VEVENT','UID:trip'+T.at+'@huntfinder','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(T.back),'DTEND:'+z(T.back+H/2),'SUMMARY:Back out of the bush – check in','DESCRIPTION:'+e(T.msg),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Check in','TRIGGER:-PT30M','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:You said you would be out by now','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='trip-check-in.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000)}
 function tripUI(){const el=$('trip');if(!trip){el.innerHTML='<button id="tgo1">Heading out? Leave a trip plan</button>';$('tgo1').onclick=tripOpen;return}
  const now=Date.now(),late=now>trip.back,left=trip.back-now,ph=esc(trip.ph||'your contact');
  if(trip.done){el.innerHTML=`<div class="tb"><p>Glad you're out. Let ${ph} know.</p><div class="row"><button class="p" id="tsafe">Text "Out safe"</button><button id="tclr">Done</button></div></div>`;$('tsafe').onclick=()=>{sms(trip.ph,`Out of the bush safe at ${hm(Date.now())}.${pos?' '+gmap(pos):''}`);trip=null;store.set('trip',null);tripUI()};$('tclr').onclick=()=>{trip=null;store.set('trip',null);tripUI()};return}
- el.innerHTML=`<div class="tb${late?' late':''}"><p>${late?`You said you'd be out by ${hm(trip.back)}. ${Math.round(-left/6e4)} min late.`:`On a trip. Back out by ${hm(trip.back)}${left<12*H?`, ${left<H?Math.round(left/6e4)+' min':(left/H).toFixed(1)+' h'} left`:', '+part(trip.back,{weekday:'short'})}.`}</p><div class="row"><button class="p" id="tout">I'm out</button><button id="tmore">+1 h</button><button id="tlate">Text update</button><button id="tcal" aria-label="Add a calendar alarm">Alarm</button></div></div>`;
+ el.innerHTML=`<div class="tb${late?' late':''}"><p>${late?`You said you'd be out by ${hm(trip.back)}. ${Math.round(-left/6e4)} min late.`:`On a trip. Back out by ${hm(trip.back)}${left<12*H?`, ${left<H?Math.round(left/6e4)+' min':(left/H).toFixed(1)+' h'} left`:', '+part(trip.back,{weekday:'short'})}.`}</p><div class="row"><button class="p" id="tout">I'm out</button><button id="tmore">+1 h</button><button id="tlate">Text update</button></div></div>`;
  $('tout').onclick=()=>{trip.done=1;store.set('trip',trip);tripUI()};
  $('tmore').onclick=()=>{trip.back=Math.max(trip.back,Date.now())+H;trip.warn=0;trip.late=0;store.set('trip',trip);tripUI();sms(trip.ph,`Running late, staying in longer. New back-out time ${tdt(trip.back)}.${pos?' Here now: '+gmap(pos):''}`)};
- $('tlate').onclick=()=>sms(trip.ph,`Update: still in, ${late?'running late':'all good'}.${pos?' Here now: '+gmap(pos):''} Back by ${hm(trip.back)}.`);
- $('tcal').onclick=()=>ics(trip)}
-function tripTick(){if(!trip||trip.done)return;const left=trip.back-Date.now(),say=(k,t)=>{if(trip[k])return;trip[k]=1;store.set('trip',trip);try{navigator.vibrate?.([300,150,300,150,300])}catch{}try{if(window.Notification&&Notification.permission=='granted')navigator.serviceWorker?.getRegistration().then(r=>r?r.showNotification('Trip check-in',{body:t,tag:'trip'}):new Notification('Trip check-in',{body:t})).catch(()=>{})}catch{}};
- if(left<0)say('late',`You said you'd be out by ${hm(trip.back)}. Check in with ${trip.ph||'your contact'}.`);else if(left<30*6e4)say('warn',`30 minutes until you said you'd be out (${hm(trip.back)}).`);tripUI()}
+ $('tlate').onclick=()=>sms(trip.ph,`Update: still in, ${late?'running late':'all good'}.${pos?' Here now: '+gmap(pos):''} Back by ${hm(trip.back)}.`)}
+function tripTick(){if(trip&&!trip.done)tripUI()}
 setInterval(tripTick,3e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tripTick()});tripUI();tripTick();
 }</script></body></html>
