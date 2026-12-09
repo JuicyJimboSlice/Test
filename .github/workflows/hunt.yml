@@ -54,9 +54,14 @@ jobs:
           B='f=image&format=png32&transparent=true&size=256,256&bboxSR=3857&imageSR=3857&bbox=-9079495,5870000,-8922952,6026543'
           t 'Crown overlay' "$L/LIO_Open06/MapServer/export?$B&layers=show:5"
           t 'Unit overlay' "$L/LIO_Open05/MapServer/export?$B&layers=show:5"
-          D='[out:json][timeout:25];(way["natural"~"^(wood|wetland|water|scrub|heath)$"](around:8000,46.5,-81);way["landuse"~"^(forest|farmland|meadow)$"](around:8000,46.5,-81););out tags bb 4000;'
-          t 'Habitat 1' --data-urlencode "data=$D" https://overpass-api.de/api/interpreter; head -c 500 b; echo
-          t 'Habitat 2' --data-urlencode "data=$D" https://overpass.kumi.systems/api/interpreter; head -c 300 b; echo
+          E='inSR=4326&outSR=4326&geometryType=esriGeometryEnvelope&geometry=-81.1,46.43,-80.9,46.57&spatialRel=esriSpatialRelIntersects&returnGeometry=true&maxAllowableOffset=0.0008&geometryPrecision=4&resultRecordCount=1000&f=json'
+          n() { python3 -c "import json;j=json.load(open('b'));f=j.get('features');print(len(f) if f is not None else j, f[0]['attributes'] if f else '', 'rings' in f[0].get('geometry',{}) if f else '')" || true; }
+          t Wetland "$L/LIO_Open01/MapServer/15/query?$E&where=1%3D1&outFields=WETLAND_TYPE"; n
+          t Water "$L/LIO_Open01/MapServer/25/query?$E&where=SYSTEM_CALCULATED_AREA%3E5000&outFields=WATERBODY_TYPE,OFFICIAL_NAME_LABEL"; n
+          t Forest "$L/LIO_Open07/MapServer/29/query?$E&where=1%3D1&outFields=WOODED_AREA_TYPE"; n
+          t Towns "$L/LIO_Open01/MapServer/35/query?$E&where=1%3D1&outFields=OBJECTID"; n
+          D='[out:json][timeout:20];way["landuse"="farmland"](around:3000,46.6,-81);out tags bb 20;'
+          for u in overpass-api.de overpass.private.coffee; do t "Habitat $u" --data-urlencode "data=$D" "https://$u/api/interpreter"; head -c 250 b; echo; sleep 3; done
           t Topo https://a.tile.opentopomap.org/10/281/361.png
           t Satellite https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/361/281
           t Street https://tile.openstreetmap.org/10/281/361.png
