@@ -1,0 +1,27 @@
+name: Map source check
+on: {push: {branches: [claude/hunt-probe]}}
+permissions: {contents: read}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json,math,urllib.request,base64
+          def get(u):
+              r=urllib.request.Request(u,headers={'Origin':'https://example.org','User-Agent':'Mozilla/5.0'})
+              try:
+                  x=urllib.request.urlopen(r,timeout=40);return x.status,dict((k.lower(),v) for k,v in x.headers.items()),x.read()
+              except Exception as e:return getattr(e,'code',0),{},str(e).encode()
+          def t(la,lo,z):n=2**z;return int((lo+180)/360*n),int((1-math.asinh(math.tan(math.radians(la)))/math.pi)/2*n)
+          for n,b in [('lio1','https://ws.lioservices.lrc.gov.on.ca/arcgis1/rest/services/LIO_Cartographic/LIO_Topographic/MapServer'),('geom','https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_CBCT_GEOM_3857/MapServer'),('txt','https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_TXT_3857/MapServer')]:
+              s,h,d=get(b+'?f=json');print('==',n,s,h.get('access-control-allow-origin'))
+              try:
+                  j=json.loads(d);ti=j.get('tileInfo') or {};print({k:j.get(k) for k in('copyrightText','singleFusedMapCache','capabilities','exportTilesAllowed','maxExportTilesCount')},ti.get('spatialReference'),ti.get('rows'),ti.get('format'),ti.get('origin'),[(l['level'],round(l['resolution'],3)) for l in ti.get('lods',[])])
+              except Exception as e:print(d[:200])
+              for z in(10,12,13,14,15,16,17):
+                  for q,(la,lo) in {'a':(46.62,-81.12),'b':(47.7,-80.9)}.items():
+                      x,y=t(la,lo,z);s,h,d=get(f'{b}/tile/{z}/{y}/{x}');print(z,q,s,h.get('content-type'),len(d),h.get('access-control-allow-origin'),h.get('cache-control'))
+                      if z in(13,15) and q=='a' and s==200:print('B64',n,z,base64.b64encode(d).decode())
+          PY
