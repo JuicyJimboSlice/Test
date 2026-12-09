@@ -3,7 +3,8 @@ main = "worker/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
+# The password is a secret named SAT_PASSWORD, set in the Cloudflare dashboard. It is never stored in this repository.
 [assets]
 directory = "./web/"
 binding = "ASSETS"
-run_worker_first = ["/ct/*"]
+run_worker_first = true

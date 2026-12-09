@@ -33,6 +33,9 @@ jobs:
           print("::add-mask::" + sub)  # the log is public, so keep the site's address out of it
           if name not in [s["id"] for s in get("scripts")]:
               sys.exit("::error::The site isn't in this Cloudflare account. Nothing was published.")
+          # Publishing without the password secret would lock the app, so stop here and leave the current version running.
+          if "SAT_PASSWORD" not in [x["name"] for x in get(f"scripts/{name}/secrets")]:
+              sys.exit("::error::Add the secret SAT_PASSWORD to this Worker in Cloudflare first. Nothing was published.")
           open(os.environ["GITHUB_ENV"], "a").write(f"SITE=https://{name}.{sub}.workers.dev\n")
           print("Found the existing site")
           PY
@@ -54,7 +57,10 @@ jobs:
           for i in $(seq 1 18); do curl -sS "$SITE/sw.js?$i" | cmp -s - web/sw.js && ok=1 && break; sleep 5; done
           [ -n "$ok" ] || { echo "::error::The new version isn't live yet"; exit 1; }
           echo "New version is live"
+          # Without the password, a visitor should only ever get the sign-in page.
+          code=$(curl -sS -m 20 -o "$RUNNER_TEMP/page" -w '%{http_code}' "$SITE/" -H 'Accept: text/html'); echo "Front page without password: $code"
+          [ "$code" = 401 ] && grep -q 'name="p"' "$RUNNER_TEMP/page" || { echo "::error::The password gate isn't working ($code)"; exit 1; }
+          for f in index.html ct/sat/25544; do c=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' "$SITE/$f"); echo "$f without password: $c"; [ "$c" = 401 ] || { echo "::error::$f is open without the password"; exit 1; }; done
+          echo "Password gate is working"
           echo "Published list: $(curl -sS -m 40 -o "$RUNNER_TEMP/pub" -w '%{http_code} %{size_download} bytes' "$SITE/data/geo.json")"
           echo "Published polar lists: $(curl -sS -m 40 -o /dev/null -w '%{http_code} %{size_download} bytes' "$SITE/data/leo.json")"
-          echo "Helper, one satellite: $(curl -sS -m 40 -o /dev/null -w '%{http_code}' "$SITE/ct/sat/25544")"
-          echo "Helper, full list: $(curl -sS -m 40 -o "$RUNNER_TEMP/geo" -w '%{http_code}' "$SITE/ct/geo") $(head -c 60 "$RUNNER_TEMP/geo" | tr -d '\n')"
