@@ -1,0 +1,62 @@
+name: Publish hunt finder
+on:
+  push:
+    branches: [claude/hunt-finder]
+permissions:
+  contents: read
+concurrency:
+  group: hunt-finder
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find the site address
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.error, urllib.request
+          token, account = os.environ["CLOUDFLARE_API_TOKEN"].strip(), os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()
+          if not token or not account:
+              sys.exit("::error::The Cloudflare secrets are missing.")
+          name = next(l.split('"')[1] for l in open("wrangler.toml") if l.startswith("name"))
+          if name != "ontario-hunt-finder":
+              sys.exit("::error::This branch may only publish ontario-hunt-finder.")
+          r = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{account}/workers/subdomain", headers={"Authorization": "Bearer " + token})
+          try:
+              sub = json.load(urllib.request.urlopen(r, timeout=30))["result"]["subdomain"]
+          except urllib.error.HTTPError as e:
+              sys.exit(f"::error::Cloudflare refused ({e.code}).")
+          print("::add-mask::" + sub)  # the log is public, so keep the site's address out of it
+          open(os.environ["GITHUB_ENV"], "a").write(f"SITE=https://{name}.{sub}.workers.dev\n")
+          PY
+      - name: Publish
+        run: npx --yes wrangler@4.172.0 deploy
+      - name: Check the live site
+        run: |
+          for i in $(seq 1 30); do curl -sS -m 20 "$SITE/?$i" 2>/dev/null | cmp -s - web/index.html && ok=1 && break; sleep 6; done
+          [ -n "$ok" ] || { echo "::error::The new version isn't live yet"; exit 1; }
+          for f in sw.js manifest.webmanifest icon-180.png; do curl -sS -m 20 -o /dev/null -w "$f %{http_code} %{content_type}\n" "$SITE/$f"; done
+          echo "New version is live"
+      - name: Check the services the app uses
+        continue-on-error: true
+        run: |
+          L=https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA
+          Q='geometry=-81,46.5&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&f=json'
+          t() { n=$1; shift; echo "== $n"; curl -sS -m 40 -H "Origin: $SITE" -H "Referer: $SITE/" -A 'Mozilla/5.0 (iPhone) Safari' -D h -o b -w '%{http_code} %{content_type} %{size_download} bytes\n' "$@" || true; grep -i '^access-control-allow-origin' h || echo 'no CORS header'; }
+          t Weather 'https://api.open-meteo.com/v1/forecast?latitude=46.5&longitude=-81&hourly=temperature_2m,precipitation,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&past_days=1&forecast_days=8&timezone=auto&timeformat=unixtime'
+          python3 -c "import json;j=json.load(open('b'));print(j['timezone'],{k:(len(v),v[30],sum(x is None for x in v)) for k,v in j['hourly'].items()})" || true
+          t Unit "$L/LIO_Open05/MapServer/5/query?$Q&outFields=OFFICIAL_NAME"; head -c 400 b; echo
+          t Crown "$L/LIO_Open06/MapServer/5/query?${Q/-81,46.5/-81.6,47.2}&outFields=NAME_ENG,DESIGNATION_ENG"; head -c 700 b; echo
+          B='f=image&format=png32&transparent=true&size=256,256&bboxSR=3857&imageSR=3857&bbox=-9079495,5870000,-8922952,6026543'
+          t 'Crown overlay' "$L/LIO_Open06/MapServer/export?$B&layers=show:5"
+          t 'Unit overlay' "$L/LIO_Open05/MapServer/export?$B&layers=show:5"
+          D='[out:json][timeout:25];(way["natural"~"^(wood|wetland|water|scrub|heath)$"](around:8000,46.5,-81);way["landuse"~"^(forest|farmland|meadow)$"](around:8000,46.5,-81););out tags bb 4000;'
+          t 'Habitat 1' --data-urlencode "data=$D" https://overpass-api.de/api/interpreter; head -c 500 b; echo
+          t 'Habitat 2' --data-urlencode "data=$D" https://overpass.kumi.systems/api/interpreter; head -c 300 b; echo
+          t Topo https://a.tile.opentopomap.org/10/281/361.png
+          t Satellite https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/361/281
+          t Street https://tile.openstreetmap.org/10/281/361.png
