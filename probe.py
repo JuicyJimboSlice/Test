@@ -1,31 +1,17 @@
-import json,re,io,base64,time,urllib.request,urllib.parse
-from PIL import Image,ImageDraw
-UA={'User-Agent':'OntarioHuntFinder/1.0 (https://github.com/JuicyJimboSlice/Test)','Origin':'https://example.org'}
-def get(u,t=40):
-    for i in range(4):
-        try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t).read()
-        except Exception as e:
-            err=e
-            if getattr(e,'code',0) in(429,503):time.sleep(6*(i+1))
-            else:time.sleep(1)
+import json,re,io,base64,time,html,urllib.request,urllib.parse
+from PIL import Image,ImageOps
+UA={'User-Agent':'OntarioHuntFinder/1.0 (https://github.com/JuicyJimboSlice/Test)'}
+def get(u):
+    for i in range(6):
+        try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
+        except Exception as e:err=e;time.sleep(5*(i+1) if getattr(e,'code',0) in(429,503) else 1)
     raise err
-L='https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/'
-
-Q={'ph_cock': 'Phasianus colchicus male', 'ph_cock2': 'ring-necked pheasant rooster USFWS', 'ph_hen': 'Phasianus colchicus female', 'ph_hen2': 'pheasant hen', 'ph_young': 'Phasianus colchicus chick', 'ph_young2': 'Phasianus colchicus juvenile'}
-A='https://commons.wikimedia.org/w/api.php?'
-for k,q in Q.items():
+P={'pheasant-cock': 'Ring-necked pheasant at LaCreek National Wildlife Refuge (51154177948)', 'pheasant-hen': 'Common pheasant (Phasianus colchicus) hen.', 'pheasant-young': 'Phasianus colchicus -Helsinki -juvenile male-8', 'pheasant-chick': 'Ring-neck pheasant chick (51199452597)'}
+for k,p in P.items():
     try:
-        u=A+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrsearch=q+' filetype:bitmap',gsrnamespace=6,gsrlimit=16,prop='imageinfo',iiprop='url|extmetadata|size|mime',iiurlwidth=330))
-        P=sorted(json.loads(get(u))['query']['pages'].values(),key=lambda p:p['index']);ok=[]
-        for p in P:
-            i=p['imageinfo'][0];m=i['extmetadata'];lic=m.get('LicenseShortName',{}).get('value','')
-            if i['mime']!='image/jpeg' or i['width']<900 or not re.match(r'(public domain|cc0|cc by(-sa)? )',lic,re.I) or re.search('stuffed|taxiderm|skull|painting|illustration|audubon|museum',p['title'],re.I):continue
-            ok.append((p,i,m,lic))
-            if len(ok)==8:break
-        S=Image.new('RGB',(8*200,215),'white');d=ImageDraw.Draw(S)
-        for n,(p,i,m,lic) in enumerate(ok):
-            im=Image.open(io.BytesIO(get(i['thumburl']))).convert('RGB');im.thumbnail((196,196));S.paste(im,(n*200,0));d.text((n*200+4,200),f'{n} {lic[:20]}',fill='black');time.sleep(.3)
-            print('META',k,n,json.dumps(dict(t=p['title'],lic=lic,desc=re.sub('<[^>]+>','',m.get('ImageDescription',{}).get('value',''))[:160])))
-        b=io.BytesIO();S.save(b,'JPEG',quality=72);print('IMG',k,base64.b64encode(b.getvalue()).decode())
-    except Exception as e:print('ERRQ',k,e)
-    time.sleep(.5)
+        u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='allpages',gapnamespace=6,gapprefix=p[0].upper()+p[1:],gaplimit=1,prop='imageinfo',iiprop='url|extmetadata|size',iiurlwidth=1280))
+        q=list(json.loads(get(u))['query']['pages'].values())[0];i=q['imageinfo'][0];m=i['extmetadata'];c=lambda f:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',m.get(f,{}).get('value','')))).strip()
+        im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(i.get('thumburl') or i['url'])))).convert('RGB');im.thumbnail((1100,1100),Image.LANCZOS);b=io.BytesIO();im.save(b,'WEBP',quality=80)
+        print('PIC',k,json.dumps(dict(t=q['title'],by=c('Artist')[:120],lic=c('LicenseShortName'),lurl=c('LicenseUrl'),url=i['descriptionurl'],desc=c('ImageDescription')[:200],cr=c('Credit')[:80])));print('B64',k,base64.b64encode(b.getvalue()).decode())
+    except Exception as e:print('FAIL',k,repr(e))
+    time.sleep(1)
