@@ -1,17 +1,31 @@
-import json,re,io,base64,time,html,urllib.request,urllib.parse
-from PIL import Image,ImageOps
-UA={'User-Agent':'OntarioHuntFinder/1.0 (https://github.com/JuicyJimboSlice/Test)'}
-def get(u):
-    for i in range(6):
-        try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
-        except Exception as e:err=e;time.sleep(5*(i+1) if getattr(e,'code',0) in(429,503) else 1)
+import json,re,io,base64,time,urllib.request,urllib.parse
+from PIL import Image,ImageDraw
+UA={'User-Agent':'OntarioHuntFinder/1.0 (https://github.com/JuicyJimboSlice/Test)','Origin':'https://example.org'}
+def get(u,t=40):
+    for i in range(4):
+        try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t).read()
+        except Exception as e:
+            err=e
+            if getattr(e,'code',0) in(429,503):time.sleep(6*(i+1))
+            else:time.sleep(1)
     raise err
-P={'deer-buck':'White-tail-deer-buck-male-antlers - West Virginia - ForestWander','deer-bare':'White-tailed deer buck (47256265962)','deer-doe':'White-tailed deer at Shiawassee National Wildlife Refuge (53828059916)','deer-fawn':'Spotting fawn (34706415574)','moose-bull':'A bull moose animal mammal','moose-cow':'Cow moose (33233257795)','moose-calf':'Moose mother and calf on road','bear-male':'Olympic black bear (Ursus americanus altifrontalis) male Whistler','bear-sow':'Black bear with cubs (772a9ae1','bear-cub':'Black Bear Cub (255481369)','turkey-tom':'Male wild turkey (Meleagris gallopavo) strutting','turkey-hen':'Wild Turkey (female) - Meleagris gallopavo, Occoquan Bay','turkey-poult':'Wild turkeys (54004544308)','coyote-adult':'Urban coyote on residential street in Grant Park','coyote-pup':'Coyote Pup 2014-06-05 (14) (14779035302)','wolf-eastern':'Eastern-wolf','wolf-grey':'Gray Wolf (6545954933)','ruffed-male':'Ruffed grouse courting (12885566703)','ruffed-hen':'Ruffed grouse (52179618313)','ruffed-chick':'Ruffed Grouse with Chicks (18833287265)','spruce-male':'Falcipennis-canadensis-002','spruce-hen':'Female Spruce Grouse (19529051080)','hare-summer':'Lepus americanus 5459 cropped','hare-fall':'Fall Colors 2018 (20181024-FS-Superior-SAR-007)','hare-winter':'Snowshoe hare in winter (6ff16019','cottontail':'Eastern Cottontail (Sylvilagus floridanus), Wildwood by the Lake','cottontail-young':'Eastern Cottontail - 6-19-23','mallard-drake':'Mallard drake (anas platyrhynchos)','mallard-hen':'Anas platyrhynchos -USA -female-8','mallard-young':'20240614 mallard hen and ducklings wethersfield cove PD200600','wood-drake':'Wood duck drake vocalizing in Central Park (86815)','wood-hen':'Wood duck female (73443)','goose-adult':'Canada Goose Standing','goose-young':'Branta canadensis gosling on grass at Campbell Park.','snow-adult':'Snow goose taking off at Gray Lodge Wildlife Area-0058','snow-young':'Chen caerulescens -Rutgers, New Brunswick, New Jersey, USA -immature-8'}
-for k,p in P.items():
+L='https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/'
+
+Q={'ph_cock': 'Phasianus colchicus male', 'ph_cock2': 'ring-necked pheasant rooster USFWS', 'ph_hen': 'Phasianus colchicus female', 'ph_hen2': 'pheasant hen', 'ph_young': 'Phasianus colchicus chick', 'ph_young2': 'Phasianus colchicus juvenile'}
+A='https://commons.wikimedia.org/w/api.php?'
+for k,q in Q.items():
     try:
-        u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='allpages',gapnamespace=6,gapprefix=p[0].upper()+p[1:],gaplimit=1,prop='imageinfo',iiprop='url|extmetadata|size',iiurlwidth=1280))
-        q=list(json.loads(get(u))['query']['pages'].values())[0];i=q['imageinfo'][0];m=i['extmetadata'];c=lambda f:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',m.get(f,{}).get('value','')))).strip()
-        im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(i.get('thumburl') or i['url'])))).convert('RGB');im.thumbnail((1100,1100),Image.LANCZOS);b=io.BytesIO();im.save(b,'WEBP',quality=80)
-        print('PIC',k,json.dumps(dict(t=q['title'],by=c('Artist')[:120],lic=c('LicenseShortName'),lurl=c('LicenseUrl'),url=i['descriptionurl'],desc=c('ImageDescription')[:200],cr=c('Credit')[:80])));print('B64',k,base64.b64encode(b.getvalue()).decode())
-    except Exception as e:print('FAIL',k,repr(e))
-    time.sleep(1)
+        u=A+urllib.parse.urlencode(dict(action='query',format='json',generator='search',gsrsearch=q+' filetype:bitmap',gsrnamespace=6,gsrlimit=16,prop='imageinfo',iiprop='url|extmetadata|size|mime',iiurlwidth=330))
+        P=sorted(json.loads(get(u))['query']['pages'].values(),key=lambda p:p['index']);ok=[]
+        for p in P:
+            i=p['imageinfo'][0];m=i['extmetadata'];lic=m.get('LicenseShortName',{}).get('value','')
+            if i['mime']!='image/jpeg' or i['width']<900 or not re.match(r'(public domain|cc0|cc by(-sa)? )',lic,re.I) or re.search('stuffed|taxiderm|skull|painting|illustration|audubon|museum',p['title'],re.I):continue
+            ok.append((p,i,m,lic))
+            if len(ok)==8:break
+        S=Image.new('RGB',(8*200,215),'white');d=ImageDraw.Draw(S)
+        for n,(p,i,m,lic) in enumerate(ok):
+            im=Image.open(io.BytesIO(get(i['thumburl']))).convert('RGB');im.thumbnail((196,196));S.paste(im,(n*200,0));d.text((n*200+4,200),f'{n} {lic[:20]}',fill='black');time.sleep(.3)
+            print('META',k,n,json.dumps(dict(t=p['title'],lic=lic,desc=re.sub('<[^>]+>','',m.get('ImageDescription',{}).get('value',''))[:160])))
+        b=io.BytesIO();S.save(b,'JPEG',quality=72);print('IMG',k,base64.b64encode(b.getvalue()).decode())
+    except Exception as e:print('ERRQ',k,e)
+    time.sleep(.5)
