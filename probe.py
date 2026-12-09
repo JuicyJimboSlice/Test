@@ -1,17 +1,22 @@
-import json,re,io,base64,time,html,urllib.request,urllib.parse
-from PIL import Image,ImageOps
-UA={'User-Agent':'OntarioHuntFinder/1.0 (https://github.com/JuicyJimboSlice/Test)'}
-def get(u):
-    for i in range(6):
-        try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
-        except Exception as e:err=e;time.sleep(5*(i+1) if getattr(e,'code',0) in(429,503) else 1)
-    raise err
-P={'pheasant-cock': 'Ring-necked pheasant at LaCreek National Wildlife Refuge (51154177948)', 'pheasant-hen': 'Common pheasant (Phasianus colchicus) hen.', 'pheasant-young': 'Phasianus colchicus -Helsinki -juvenile male-8', 'pheasant-chick': 'Ring-neck pheasant chick (51199452597)'}
-for k,p in P.items():
-    try:
-        u='https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(dict(action='query',format='json',generator='allpages',gapnamespace=6,gapprefix=p[0].upper()+p[1:],gaplimit=1,prop='imageinfo',iiprop='url|extmetadata|size',iiurlwidth=1280))
-        q=list(json.loads(get(u))['query']['pages'].values())[0];i=q['imageinfo'][0];m=i['extmetadata'];c=lambda f:re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',m.get(f,{}).get('value','')))).strip()
-        im=ImageOps.exif_transpose(Image.open(io.BytesIO(get(i.get('thumburl') or i['url'])))).convert('RGB');im.thumbnail((1100,1100),Image.LANCZOS);b=io.BytesIO();im.save(b,'WEBP',quality=80)
-        print('PIC',k,json.dumps(dict(t=q['title'],by=c('Artist')[:120],lic=c('LicenseShortName'),lurl=c('LicenseUrl'),url=i['descriptionurl'],desc=c('ImageDescription')[:200],cr=c('Credit')[:80])));print('B64',k,base64.b64encode(b.getvalue()).decode())
-    except Exception as e:print('FAIL',k,repr(e))
-    time.sleep(1)
+import json,re,urllib.request,subprocess,sys
+subprocess.run([sys.executable,'-m','pip','install','-q','shapely'],check=True)
+from shapely.geometry import Polygon,Point
+from shapely.ops import unary_union
+try:from shapely import maximum_inscribed_circle as mic
+except ImportError:mic=None
+from shapely import affinity
+import math
+u='https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open05/MapServer/5/query?where=1%3D1&outFields=OFFICIAL_NAME&returnGeometry=true&outSR=4326&maxAllowableOffset=0.003&geometryPrecision=4&f=json'
+j=json.load(urllib.request.urlopen(u,timeout=120));print('N',len(j['features']),j.get('exceededTransferLimit'));D={}
+for f in j['features']:
+    n=f['attributes']['OFFICIAL_NAME'];g=None
+    for r in f['geometry']['rings']:
+        if len(r)<4:continue
+        p=Polygon(r).buffer(0);g=p if g is None else g.symmetric_difference(p)
+    D.setdefault(n,[]).append(g)
+o=[]
+for n,gs in D.items():
+    g=unary_union(gs);b=max(getattr(g,'geoms',[g]),key=lambda q:q.area);k=math.cos(math.radians(b.centroid.y));s=affinity.scale(b,k,1,origin=(0,0))
+    c=mic(s,tolerance=.005).coords[0] if mic else s.representative_point().coords[0];p=Point(c[0]/k,c[1]);assert b.contains(p),n
+    o.append([n,round(p.y,3),round(p.x,3)])
+o.sort(key=lambda x:(int(re.match(r'\d+',x[0])[0]),x[0]));print('WMU '+json.dumps(o,separators=(',',':')))
