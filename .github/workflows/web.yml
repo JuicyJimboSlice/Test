@@ -61,6 +61,10 @@ jobs:
           code=$(curl -sS -m 20 -o "$RUNNER_TEMP/page" -w '%{http_code}' "$SITE/" -H 'Accept: text/html'); echo "Front page without password: $code"
           [ "$code" = 401 ] && grep -q 'name="p"' "$RUNNER_TEMP/page" || { echo "::error::The password gate isn't working ($code)"; exit 1; }
           for f in index.html ct/sat/25544; do c=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' "$SITE/$f"); echo "$f without password: $c"; [ "$c" = 401 ] || { echo "::error::$f is open without the password"; exit 1; }; done
+          c=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' -X POST -H 'Origin: https://example.com' -d p=x "$SITE/login"); echo "Sign-in from another site: $c"; [ "$c" = 403 ] || { echo "::error::Sign-in accepted from another site"; exit 1; }
+          c=$(curl -sS -m 20 -o /dev/null -D "$RUNNER_TEMP/h" -w '%{http_code}' "$SITE/logout"); echo "Sign-out by link: $c"; ! grep -qi '^set-cookie: dsf=;' "$RUNNER_TEMP/h" || { echo "::error::A link can sign people out"; exit 1; }
+          codes=$(for i in $(seq 1 16); do curl -sS -m 20 -o /dev/null -w '%{http_code} ' -X POST -H "Origin: $SITE" -d p=wrong-$i "$SITE/login"; done); echo "16 wrong passwords: $codes"
+          echo "$codes" | grep -q 429 && echo "Repeated wrong passwords are blocked" || echo "::warning::Repeated wrong passwords were not blocked"
           echo "Password gate is working"
           echo "Published list: $(curl -sS -m 40 -o "$RUNNER_TEMP/pub" -w '%{http_code} %{size_download} bytes' "$SITE/data/geo.json")"
           echo "Published polar lists: $(curl -sS -m 40 -o /dev/null -w '%{http_code} %{size_download} bytes' "$SITE/data/leo.json")"

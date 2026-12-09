@@ -39,18 +39,27 @@ async function celestrak(request, path, ctx) {
   ctx.waitUntil(caches.default.put(key, res.clone()));
   return res;
 }
+// Sign-in and sign-out only count when sent from this site's own page, so another site can't trigger them.
+const ours = (req, url) => { const o = req.headers.get('origin'); return o ? o === url.origin : req.headers.get('sec-fetch-site') === 'same-origin' };
+// Password tries are limited per connection by Cloudflare's rate limiter (LOGIN_LIMIT in wrangler.toml).
+async function tooMany(req, env) {
+  if (!env.LOGIN_LIMIT) return false;
+  try { return !(await env.LOGIN_LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || 'unknown' })).success } catch { return false }
+}
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url), pass = env.SAT_PASSWORD || '';
     if (OPEN.has(url.pathname)) return env.ASSETS.fetch(req);
     if (!pass) return new Response('The password has not been set up yet. Add a secret named SAT_PASSWORD to this Worker in Cloudflare.', { status: 503, headers: { 'content-type': 'text/plain;charset=utf-8', 'cache-control': 'no-store' } });
     if (url.pathname === '/login' && req.method === 'POST') {
+      if (!ours(req, url)) return new Response('Sign in from the app\'s own page.', { status: 403, headers: { 'cache-control': 'no-store' } });
+      if (await tooMany(req, env)) return page('Too many tries. Wait a minute, then try again.', 429);
       const p = String((await req.formData().catch(() => null))?.get('p') || '');
       if (!same(await sign(pass, 'check|' + p), await sign(pass, 'check|' + pass))) { await new Promise(r => setTimeout(r, 1500)); return page('That password is not right.', 401) }
       const exp = String(Date.now() + YEAR);
       return new Response(null, { status: 303, headers: { location: '/', 'cache-control': 'no-store', 'set-cookie': `dsf=${exp}.${await sign(pass, exp)}; Max-Age=${YEAR / 1000}; Path=/; Secure; HttpOnly; SameSite=Lax` } });
     }
-    if (url.pathname === '/logout') return new Response(null, { status: 303, headers: { location: '/', 'cache-control': 'no-store', 'set-cookie': 'dsf=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax' } });
+    if (url.pathname === '/logout' && req.method === 'POST' && ours(req, url)) return new Response(null, { status: 303, headers: { location: '/', 'cache-control': 'no-store', 'set-cookie': 'dsf=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax' } });
     if (!(await signedIn(req, pass))) return /html/.test(req.headers.get('accept') || '') || url.pathname === '/' ? page('', 401) : new Response('Sign in first.', { status: 401, headers: { 'cache-control': 'no-store' } });
     if (url.pathname.startsWith('/ct/')) return celestrak(req, url.pathname, ctx);
     const r = await env.ASSETS.fetch(req), h = new Headers(r.headers);
