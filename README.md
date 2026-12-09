@@ -1,6 +1,6 @@
 # Ontario Hunt Finder
 
-Hunting times, spots, game calls and season dates for Ontario, as a web app for iPhone.
+Hunting times, spots and season dates for Ontario, as a web app for iPhone.
 
 The app is in `web/` and needs no build step. `wrangler.toml` publishes it to Cloudflare as its own site, `ontario-hunt-finder`, separate from Dish Sky Finder on `claude/web-app`.
 
