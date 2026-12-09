@@ -10,17 +10,27 @@ def get(u,t=40):
             else:time.sleep(1)
     raise err
 L='https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/'
-for i in range(1,11):
-    try:
-        j=json.loads(get(f'{L}LIO_Open{i:02d}/MapServer?f=json'))
-        print('LAY',i,j.get('supportsDynamicLayers'),[(l['id'],l['name']) for l in j['layers'] if re.search('crown|patent|public|federal|reserve|park|preserve|tenure|ownership|conservation|clupa|trail|access|first nation|indian',l['name'],re.I)])
-    except Exception as e:print('LAY',i,e)
-for f in('DESIGNATION_ENG','CATEGORY_ENG'):
-    try:
-        st=urllib.parse.quote(json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'N'}]))
-        print('VAL',get(f'{L}LIO_Open06/MapServer/5/query?where=1%3D1&outStatistics={st}&groupByFieldsForStatistics={f}&returnGeometry=false&f=json').decode()[:3000])
-    except Exception as e:print('VAL',e)
-Q={'deer_buck':'white-tailed deer buck antlers','deer_doe':'white-tailed deer doe female','deer_fawn':'white-tailed deer fawn spots','moose_bull':'bull moose antlers Alces','moose_cow':'cow moose female Alces','moose_calf':'moose calf Alces','bear_adult':'American black bear Ursus americanus adult male','bear_sow':'black bear sow with cubs Ursus americanus','bear_cub':'black bear cub Ursus americanus','turkey_tom':'wild turkey tom male Meleagris gallopavo beard','turkey_hen':'wild turkey hen female Meleagris gallopavo','turkey_poult':'wild turkey poults Meleagris gallopavo','coyote_adult':'coyote Canis latrans standing','coyote_pup':'coyote pup Canis latrans','wolf_adult':'eastern wolf OR gray wolf Canis lupus standing Algonquin','grouse_male':'ruffed grouse male display Bonasa umbellus','grouse_female':'ruffed grouse Bonasa umbellus hen','grouse_chick':'ruffed grouse chick Bonasa umbellus','spruce_male':'spruce grouse male Canachites canadensis','spruce_female':'spruce grouse female Canachites canadensis','hare_winter':'snowshoe hare winter white Lepus americanus','hare_summer':'snowshoe hare summer brown Lepus americanus','cottontail':'eastern cottontail Sylvilagus floridanus','hare_young':'leveret snowshoe hare OR young cottontail Sylvilagus floridanus','mallard_drake':'mallard drake male Anas platyrhynchos','mallard_hen':'mallard female hen Anas platyrhynchos','mallard_young':'mallard ducklings Anas platyrhynchos','wood_drake':'wood duck male Aix sponsa','wood_hen':'wood duck female Aix sponsa','goose_adult':'Canada goose Branta canadensis standing','goose_young':'Canada goose gosling Branta canadensis','snow_adult':'snow goose Anser caerulescens adult','snow_young':'snow goose juvenile Anser caerulescens immature'}
+
+import math
+def t(la,lo,z):n=2**z;return int((lo+180)/360*n),int((1-math.asinh(math.tan(math.radians(la)))/math.pi)/2*n)
+EM=20037508.342789
+def sym(c,a,o):return {'type':'simple','symbol':{'type':'esriSFS','style':'esriSFSSolid','color':c+[a],'outline':{'type':'esriSLS','style':'esriSLSSolid','color':c+[o],'width':1}}}
+def dyn(l):return json.dumps([{'id':900+i,'source':{'type':'mapLayer','mapLayerId':i},'drawingInfo':{'renderer':sym(c,a,255),'showLabels':False}} for i,c,a in l],separators=(',',':'))
+G={'crown':('LIO_Open08',dyn([(34,[46,140,60],95),(32,[46,140,60],95)])),'park':('LIO_Open03',dyn([(4,[232,150,0],95),(2,[0,140,150],95),(10,[200,30,30],95),(12,[120,70,170],95)])),'cgp':('LIO_Open05',dyn([(7,[200,30,30],110)]))}
+for nm,la,lo in(('sud',46.75,-81.3),('hali',45.05,-78.5),('kill',46.05,-81.4)):
+  for z in(9,11,13):
+    x,y=t(la,lo,z);W=Image.open(io.BytesIO(get(f'https://ws.lioservices.lrc.gov.on.ca/arcgis1/rest/services/LIO_Cartographic/LIO_Topographic/MapServer/tile/{z}/{y}/{x}'))).convert('RGBA');s=2*EM/2**z
+    for k,(sv,d) in G.items():
+        u=f'{L}{sv}/MapServer/export?'+urllib.parse.urlencode(dict(f='image',format='png32',transparent='true',size='256,256',bboxSR=3857,imageSR=3857,bbox=','.join(f'{v:.2f}' for v in(x*s-EM,EM-(y+1)*s,(x+1)*s-EM,EM-y*s)),dynamicLayers=d))
+        try:
+            q=time.time();b=get(u,60);im=Image.open(io.BytesIO(b)).convert('RGBA');W.alpha_composite(im);print('DYN',nm,z,k,len(b),round(time.time()-q,1),'url',len(u),im.getextrema()[3])
+        except Exception as e:print('DYN',nm,z,k,'ERR',e,b[:200] if 'b' in dir() else '')
+    o=io.BytesIO();W.convert('RGB').save(o,'JPEG',quality=85);print('MAP',nm+str(z),base64.b64encode(o.getvalue()).decode())
+for sv,i in(('LIO_Open08',34),('LIO_Open08',32),('LIO_Open03',4),('LIO_Open03',2),('LIO_Open03',10),('LIO_Open03',12),('LIO_Open05',7)):
+    j=json.loads(get(f'{L}{sv}/MapServer/{i}?f=json'));print('FLD',sv,i,j['name'],j.get('minScale'),j.get('maxScale'),[f['name'] for f in j['fields']])
+    g='geometry=-81.6,46,-80.9,46.9&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&resultRecordCount=2&f=json'
+    print('SMP',get(f'{L}{sv}/MapServer/{i}/query?{g}').decode()[-900:])
+Q={'deer_buck': 'white-tailed buck USFWS', 'deer_buck2': 'Odocoileus virginianus male antlers autumn', 'bear_adult': 'American black bear adult walking', 'bear_adult2': 'Ursus americanus Canada', 'turkey_tom': 'wild turkey strutting gobbler', 'turkey_tom2': 'eastern wild turkey male', 'turkey_hen': 'wild turkey hen', 'turkey_hen2': 'female wild turkey', 'turkey_poult': 'wild turkey poults hen', 'wolf': 'eastern wolf Canis lycaon', 'wolf2': 'gray wolf Canis lupus USFWS', 'grouse_male': 'ruffed grouse drumming log', 'grouse_male2': 'ruffed grouse male', 'hare_winter': 'snowshoe hare white coat', 'hare_winter2': 'Lepus americanus winter', 'hare_summer': 'snowshoe hare', 'button': 'white-tailed deer button buck', 'moose_bull': 'bull moose USFWS autumn'}
 A='https://commons.wikimedia.org/w/api.php?'
 for k,q in Q.items():
     try:
