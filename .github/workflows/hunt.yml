@@ -37,9 +37,11 @@ jobs:
         run: npx --yes wrangler@4.172.0 deploy
       - name: Check the live site
         run: |
-          for i in $(seq 1 30); do curl -sS -m 20 "$SITE/?$i" 2>/dev/null | cmp -s - web/index.html && ok=1 && break; sleep 6; done
-          [ -n "$ok" ] || { echo "::error::The new version isn't live yet"; exit 1; }
-          for f in sw.js manifest.webmanifest icon-180.png; do curl -sS -m 20 -o /dev/null -w "$f %{http_code} %{content_type}\n" "$SITE/$f"; done
+          # The app sits behind a password, so a visitor without it should only ever get the sign-in page.
+          for i in $(seq 1 30); do code=$(curl -sS -m 20 -o page -w '%{http_code}' "$SITE/?$i" -H 'Accept: text/html' 2>/dev/null); { [ "$code" = 401 ] && grep -q 'name="p"' page; } && ok=1 && break; [ "$code" = 503 ] && grep -q HUNT_PASSWORD page && { echo "::warning::The password secret is not set yet, so the app is locked for everyone"; ok=1; break; }; sleep 6; done
+          [ -n "$ok" ] || { echo "::error::The password gate isn't live yet ($code)"; exit 1; }
+          for f in sw.js index.html animals/deer-buck.webp; do c=$(curl -sS -m 20 -o /dev/null -w '%{http_code}' "$SITE/$f"); echo "$f $c"; [ "$c" = 401 ] || [ "$c" = 503 ] || { echo "::error::$f is open without the password"; exit 1; }; done
+          for f in manifest.webmanifest icon-180.png; do curl -sS -m 20 -o /dev/null -w "$f %{http_code} %{content_type}\n" "$SITE/$f"; done
           echo "New version is live"
       - name: Check the services the app uses
         continue-on-error: true

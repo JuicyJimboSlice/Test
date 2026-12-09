@@ -1,6 +1,10 @@
 name = "ontario-hunt-finder"
 compatibility_date = "2026-12-01"
 workers_dev = true
+main = "worker.js"
 
+# The password is a secret named HUNT_PASSWORD, set in the Cloudflare dashboard. It is never stored in this repository.
 [assets]
 directory = "./web/"
+binding = "ASSETS"
+run_worker_first = true
