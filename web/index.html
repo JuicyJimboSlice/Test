@@ -193,7 +193,7 @@ function dial(){const W=$('dial').clientWidth,h=$('dial').clientHeight,Z=Math.mi
    o+=`<g pointer-events="none">${g}</g>`})}
  [a,b].forEach(t=>{const A=an(t),[x,y]=pt(c,R-sk-3,A),[u,v]=pt(c,R+2,A);o+=`<path d="M${x} ${y}L${u} ${v}" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" pointer-events="none"/><path d="M${x} ${y}L${u} ${v}" stroke="#ffd36b" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/>`});
  {const md=moonDay(t0);if(md.up){const[x,y]=pt(c,R-sk/2,an(md.up)),z=Math.round(sk*.62);o+=moonSvg(mAge(md.up),z).replace('#2b3530','#46566a').replace('<svg ',`<svg x="${(x-z/2).toFixed(1)}" y="${(y-z/2).toFixed(1)}" pointer-events="none" `)}}
- [s.r,s.s].forEach(t=>{const[x,y]=pt(c,R-sk/2,an(t));o+=`<circle cx="${x}" cy="${y}" r="7" fill="#ffd36b" stroke="#fff" stroke-width="2"/>`});
+ 
  const bb=best(sc);if(bb)o+=`<path d="${arc(bo+3,an(bb.a),an(bb.b))}" stroke="#ff6a13" stroke-width="8" fill="none" stroke-linecap="round" filter="url(#gl)" opacity=".8"/><path d="${arc(bo+3,an(bb.a),an(bb.b))}" stroke="#ff6a13" stroke-width="4" fill="none" stroke-linecap="round"/>`;
  const sw=(bo-ri)*0+2*Math.PI*ri/48*.58;
  sc.forEach((x,i)=>{const A=an(x.t),[p,q]=pt(c,ri+4,A);if(x.ok){const f=Math.max(.08,x.v/100),[u,v]=pt(c,ri+4+(bo-ri-10)*f,A);o+=`<path d="M${p} ${q}L${u} ${v}" stroke="${ramp(HEAT,x.v)}" stroke-width="${sw}" stroke-linecap="round" data-i="${i}" ${sel==x.t?'stroke-opacity="1" ':''}/>`}else o+=`<circle cx="${p}" cy="${q}" r="1.6" fill="var(--mut)" opacity=".45"/>`;
