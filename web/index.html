@@ -165,7 +165,7 @@ const pt=(c,r,a)=>[c+r*Math.sin(a),c-r*Math.cos(a)];
 const mix=(a,b,f)=>'#'+[0,2,4].map(i=>Math.round(parseInt(a.slice(1+i,3+i),16)*(1-f)+parseInt(b.slice(1+i,3+i),16)*f).toString(16).padStart(2,'0')).join('');
 const ramp=(S,v)=>{for(let i=1;i<S.length;i++)if(v<=S[i][0]){const[a,ca]=S[i-1],[b,cb]=S[i];return mix(ca,cb,cl((v-a)/(b-a),0,1))}return S[S.length-1][1]};
 const SKY=[[-1.6,'#121a33'],[-.7,'#33305f'],[-.15,'#b5607a'],[.1,'#f2a65e'],[.6,'#8fc9e3'],[1.6,'#b4def0']],HEAT=[[0,'#5fb3a1'],[45,'#9fcf8a'],[62,'#f6c453'],[78,'#ff7a1f'],[100,'#e5392a']];
-function dial(){const W=$('dial').clientWidth,h=$('dial').clientHeight,Z=Math.min(W,h),c=Z/2,R=c-24,t0=mid(day),an=t=>(((t-t0)/D)-.5)*2*Math.PI,s=sun(t0),[a,b]=legal(s,sp),ri=R*.55,sk=24,bo=R-sk-5;
+function dial(){const W=$('dial').clientWidth,h=$('dial').clientHeight,Z=Math.min(W,h),c=Z/2,R=c-24,t0=mid(day),an=t=>(((t-t0)/D)-.5)*2*Math.PI,s=sun(t0),[a,b]=legal(s,sp),ri=R*.5,sk=36,bo=R-sk-5;
  const ring=(r1,r2,x,y,f,e='')=>{const[p,q]=pt(c,r2,x),[u,v]=pt(c,r2,y),[m,n]=pt(c,r1,y),[g,k]=pt(c,r1,x),L=y-x>Math.PI?1:0;return`<path d="M${p} ${q}A${r2} ${r2} 0 ${L} 1 ${u} ${v}L${m} ${n}A${r1} ${r1} 0 ${L} 0 ${g} ${k}Z" fill="${f}" ${e}/>`},
   arc=(r,x,y)=>{const[p,q]=pt(c,r,x),[u,v]=pt(c,r,y);return`M${p} ${q}A${r} ${r} 0 ${y-x>Math.PI?1:0} 1 ${u} ${v}`};
  let o=`<defs><radialGradient id="cg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--soft)"/></radialGradient><filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
